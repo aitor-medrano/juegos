@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Salva æl malo</title>
+<meta name="claude:search" content="Juego de humor satírico en español: salen parejas de malos colgados de una cuerda sobre una piscina con patitos de goma y hay que elegir a cuál de los dos salvar. El otro cae al agua y sale un rival nuevo. Cada partida usa cinco caricaturas al azar de dieciséis, entre políticos, famosos y compañeros de trabajo, hasta ver con quién te quedas. Dibujos de cómic en rosa, mostaza y azul petróleo. También: qué prefieres, duelo, torneo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fuentes/karla-latin-ext-4.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fuentes/karla-latin-5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fuentes/karla-latin-ext-4.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fuentes/karla-latin-5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fuentes/karla-latin-ext-4.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fuentes/karla-latin-5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fuentes/lilita-one-latin-ext-6.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fuentes/lilita-one-latin-7.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{color-scheme:light;--ros:#f58aa5;--mos:#f6b92f;--agua:#0d5c68;--hondo:#083f4a;--ink:#1e1322;--pap:#fff6e3;--roj:#d92b2b;--w:clamp(212px,36%,290px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--hondo);color:var(--ink);font:500 17px/1.35 Karla,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,.nom,.sello,#medio{font-family:"Lilita One",Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--ink);outline-offset:-6px}
+#juego{height:100%;min-height:560px;display:flex;flex-direction:column}
+header{background:var(--pap);padding:10px 16px;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;border-bottom:4px solid var(--ink);position:relative;z-index:5}
+h1{font-size:clamp(31px,5.8vw,46px);flex:1 0 auto}
+h1 span{background:linear-gradient(90deg,#e2446c 50%,#d98a00 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ronda{font-weight:800}
+header button{min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--pap);font-weight:700;font-size:15px}
+header button:disabled{opacity:.35;cursor:default}
+header :focus-visible,#fin :focus-visible{outline-color:var(--roj);outline-offset:2px}
+#esc{flex:1;position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+#fondo{position:absolute;inset:0 0 var(--w);width:100%;height:calc(100% - var(--w));z-index:0;pointer-events:none}
+.lado{position:relative;background:transparent;padding:0;text-align:center;display:block;-webkit-tap-highlight-color:transparent}
+.v{position:absolute;inset:34px 4px calc(var(--w) + 4px);z-index:1;pointer-events:none}
+.v svg{width:100%;height:100%;overflow:visible;transform-origin:50% -120%;animation:col 3.4s ease-in-out infinite alternate}
+.lado+.lado .v svg{animation-delay:-1.7s}
+@keyframes col{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.v{animation:baja .5s cubic-bezier(.2,1.3,.5,1) backwards}
+@keyframes baja{from{transform:translateY(-120%)}}
+@media(hover:hover){#esc:not(.ya) .lado:hover .v{transform:translateY(-8px) scale(1.03)}#esc:not(.ya) .lado:hover .sal{background:#fff}}
+#agua{position:absolute;left:0;right:0;bottom:0;height:var(--w);z-index:2;pointer-events:none;background:linear-gradient(var(--agua),var(--hondo))}
+#agua svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:34px;overflow:visible}
+#agua .aleta{position:absolute;bottom:calc(100% + 6px);left:-70px;width:58px;height:46px;animation:nada 13s linear infinite}
+#agua .aleta:nth-of-type(2){animation-duration:19s;animation-delay:-8s;transform:scale(.7)}
+.aleta path{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+@keyframes nada{from{left:-70px}to{left:calc(100% + 70px)}}
+.txt{position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--w);padding:14px clamp(9px,2vw,30px) 16px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px}
+.nom{font-size:clamp(17px,3.3vw,31px)}
+.dice{font-size:clamp(15px,2vw,19px);line-height:1.27;max-width:33ch;flex:1}
+.sal{min-height:44px;padding:9px 22px;border-radius:12px;background:var(--pap);color:var(--ink);font-weight:800;box-shadow:0 4px 0 var(--ink)}
+.ya .sal{visibility:hidden}
+#medio{position:absolute;left:50%;bottom:calc(var(--w) + 26px);width:66px;height:66px;margin-left:-33px;border-radius:50%;z-index:3;background:var(--pap);border:4px solid var(--ink);display:grid;place-items:center;font-size:31px;padding-bottom:5px;pointer-events:none}
+.sello{position:absolute;z-index:4;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-11deg);background:var(--pap);color:var(--roj);border:5px solid var(--roj);border-radius:10px;padding:7px 12px;font-size:clamp(20px,4vw,38px);display:none}
+.gana .sello{display:block;animation:pum .25s ease-out}
+@keyframes pum{from{transform:translate(-50%,-50%) rotate(-11deg) scale(2.4);opacity:0}}
+.queda .v{animation:none}
+.cae .v{transform:translateY(125%) rotate(24deg);transition:transform .75s cubic-bezier(.55,0,.9,.6)}
+.cae .soga{display:none}
+.gota{position:absolute;z-index:3;bottom:var(--w);left:50%;width:15px;height:21px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#c9f0f2;border:3px solid var(--ink);opacity:0}
+.cae .gota{animation:sal .75s .62s ease-out}
+@keyframes sal{0%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+#fin{min-height:100%;background:linear-gradient(90deg,var(--ros) 50%,var(--mos) 50%);display:flex;flex-direction:column}
+#fin .arr{flex:1;width:100%;max-width:1000px;margin:auto;padding:24px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,3vw,44px);align-items:center}
+#fin .arr>svg{width:100%;max-height:62vh;overflow:visible}
+#carta{background:var(--pap);border:4px solid var(--ink);border-radius:18px;padding:clamp(16px,3vw,32px);box-shadow:0 8px 0 var(--ink)}
+#carta h2{font-size:clamp(28px,5.5vw,50px);margin:4px 0 12px;overflow-wrap:anywhere}
+#carta p+p{margin-top:10px}
+.bot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.bot button{min-height:48px;padding:0 18px;border-radius:12px;background:var(--roj);color:#fff;font-weight:800}
+.bot button+button{background:var(--ink)}
+#ahog{position:relative;background:linear-gradient(var(--agua),var(--hondo));color:#fff;padding:20px 16px 34px;text-align:center}
+#nota{margin-top:22px;font-size:14px}
+#ahog h2{font-size:22px}
+#ahog ul{list-style:none;margin:16px auto 0;padding:0;max-width:1000px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px}
+#ahog li{width:92px;font-size:14px;line-height:1.15;font-weight:700}
+#ahog li svg{display:block;width:76px;height:76px;margin:0 auto 5px;border-radius:50%;background:#2b8794}
+@media(max-width:640px){#fin .arr{grid-template-columns:minmax(0,1fr);padding-top:16px}#fin .arr>svg{height:38vh}h1{flex:1 0 100%}#ronda{flex:1}header{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#agua .aleta{left:20%}#agua .aleta:nth-of-type(2){left:72%}}
+</style></head><body>
+<main id="juego">
+<header><h1>Salva <span>æ</span>l malo</h1><p id="ronda"></p><button id="atras" type="button">Me arrepiento</button></header>
+<div id="esc">
+<svg id="fondo" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#f58aa5" d="M0 0h400v400H0z"/><path fill="#f6b92f" d="M400 0h400v400H400z"/><path fill="#ee6f90" d="M0 400V300l40-20v-70l12-26 12 26v50h30v-90l16-34 16 34v90h34v-40l12-26 12 26v70l90 40 126 10v60z"/><path fill="#e9a013" d="M400 400v-60l90-20 90-150q20 14 44 0l84 130 92 40v60z"/><path fill="#e2542f" d="M580 170q20 14 44 0l12 20-14 34-10-22-14 40-8-36-18 8z"/><path fill="#6b3b2a" d="M0 0h800v24H0z"/><path fill="#1e1322" d="M0 24h800v5H0z"/></svg>
+<button class="lado" type="button" id="l0"></button><button class="lado" type="button" id="l1"></button>
+<div id="agua"><svg class="aleta" viewBox="0 0 58 46"><path fill="#ffd633" d="M4 24Q14 32 26 28Q20 6 36 4Q52 4 50 20Q48 26 44 28Q54 46 28 46Q4 46 4 24Z"/><path fill="#ef7d2c" d="M49 14L58 18L49 22Z"/><circle cx="41" cy="14" r="3" fill="#1e1322"/></svg><svg class="aleta" viewBox="0 0 58 46"><path fill="#ffd633" d="M4 24Q14 32 26 28Q20 6 36 4Q52 4 50 20Q48 26 44 28Q54 46 28 46Q4 46 4 24Z"/><path fill="#ef7d2c" d="M49 14L58 18L49 22Z"/><circle cx="41" cy="14" r="3" fill="#1e1322"/></svg><svg viewBox="0 0 800 34" preserveAspectRatio="none"><path fill="#0d5c68" d="M0 34V16Q25 2 50 16T100 16T150 16T200 16T250 16T300 16T350 16T400 16T450 16T500 16T550 16T600 16T650 16T700 16T750 16T800 16V34Z"/></svg></div>
+<div id="medio" aria-hidden="true">æ</div>
+</div>
+<p id="voz" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</main>
+<main id="fin" hidden></main>
+<script>
+{
+const K='#1e1322',$=i=>document.getElementById(i);
+// --- piezas de dibujo ---
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,E=(x,y,a,b,f,s='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${s}/>`,
+C=(x,y,r,f,s)=>E(x,y,r,r,f,s),L=(d,c=K,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
+N='stroke="none"',R=(x,y,w,h,f,s='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${s}/>`,
+cara=f=>E(100,90,42,48,f)+P('M118 48Q152 66 138 108Q126 136 102 136Q132 100 118 48Z','#0002',N),
+ojos=(y=86,f='#fff',p=K,d=17)=>E(100-d,y,9,8,f)+E(100+d,y,9,8,f)+C(102-d,y+1,3.5,p,N)+C(98+d,y+1,3.5,p,N),
+cejas=(y=74,c=K,w=6)=>L(`M70 ${y-6}L92 ${y+3}M130 ${y-6}L108 ${y+3}`,c,w),
+pelo=(f,d)=>P(d,f),nariz=c=>P('M100 90Q112 106 106 110Q100 113 94 110',c,'stroke-width="3"'),gafas=c=>`<g fill="none" stroke="${c}" stroke-width="4"><circle cx="82" cy="87" r="14"/><circle cx="118" cy="87" r="14"/><path d="M96 86H104"/></g>`,
+capa=f=>P('M62 144L24 248Q100 272 176 248L138 144Z',f),
+cuerpo=(c,o={})=>{const s=o.s||'#f2c49b',l=o.l||c;return R(70,212,25,48,l)+R(105,212,25,48,l)+E(79,264,19,9,o.z||K)+E(121,264,19,9,o.z||K)+
+L('M64 160L44 206',K,25)+L('M136 160L156 206',K,25)+L('M64 160L44 206',c,17)+L('M136 160L156 206',c,17)+C(42,211,10,o.m||s)+C(158,211,10,o.m||s)+
+P('M58 152Q100 128 142 152L145 220Q100 232 55 220Z',c)+(o.x||'')+P('M112 142Q136 146 142 152L145 220Q132 225 114 226Z','#0002',N)},
+lazo=L('M56 190Q100 202 144 190M56 203Q100 215 144 203',K,12)+L('M56 190Q100 202 144 190M56 203Q100 215 144 203','#ecd09a',6),
+traje=c=>P('M82 142L100 178L118 142Z','#fff')+P('M95 146h10l3 30-8 9-8-9z',c);
+// --- los malos: n nombre, d dibujo, p presentación, g si lo salvas, c si cae, t lo que dice de ti. Para añadir otro, copia una línea ---
+const M=[
+{n:'Netanyahu',d:()=>cuerpo('#27324f',{x:traje('#3f7fc4')})+cara('#eec3a0')+pelo('#d9d9d6','M56 84Q48 34 96 34Q150 32 144 84Q138 66 128 58Q96 64 74 52Q62 64 56 84Z')+L('M74 50Q104 58 132 46','#aeb0b0',3)+ojos(88)+cejas(78,'#8b8b88',7)+nariz('#dba884')+L('M76 104Q70 116 76 128M124 104Q130 116 124 128','#c08d6b',3)+L('M84 122Q100 117 116 122',K,4),
+p:'Se agarra a la cuerda igual que al cargo: con las dos manos.',g:'Está a salvo y ya pregunta cuánto dura el mandato.',c:'Ha caído, pero no piensa reconocer la piscina.',t:'Has salvado a alguien que no pensaba soltarse de todas formas.'},
+{n:'Abascal',d:()=>cuerpo('#e8eef4',{l:'#3a4a3c',x:P('M57 152Q72 142 84 140L92 224L55 220Z','#4c6350')+P('M143 152Q128 142 116 140L108 224L145 220Z','#4c6350')+P('M86 140L100 162L114 140Z','#e3b189')})+cara('#e3b189')+P('M59 92Q64 108 78 106Q100 98 122 106Q136 108 141 92Q144 128 100 156Q56 128 59 92Z','#2c211d')+pelo('#2c211d','M57 84Q50 34 100 32Q150 34 143 84Q138 60 122 54Q96 44 76 56Q62 64 57 84Z')+ojos(84)+cejas(74,'#2c211d',6)+nariz('#cd976f')+L('M86 119Q100 124 114 119','#e59a8a',5),
+p:'Ha venido a caballo. El caballo, más listo, se ha quedado en la orilla.',g:'Saca pecho. La camisa pide ayuda por los botones.',c:'Cae con la barbilla alta, que es lo último que se moja.',t:'Te pierden una buena barba y las entradas triunfales, aunque falte el caballo.'},
+{n:'El fantasma pesado',d:()=>P('M46 110Q42 30 100 30Q158 30 154 110Q164 190 176 236Q156 250 142 234Q128 272 108 246Q92 280 76 244Q58 262 50 236Q36 246 26 230Q42 180 46 110Z','#b9a6ea')+P('M118 34Q156 50 154 110Q164 190 176 236Q156 250 142 234Q134 252 124 254Q140 130 118 34Z','#0002',N)+L('M50 150Q24 140 22 116','#b9a6ea',16)+L('M150 150Q176 140 178 116','#b9a6ea',16)+E(100,40,50,9,'#2b6e63')+P('M70 38Q68 2 100 2Q132 2 130 38Z','#2b6e63')+R(70,27,60,9,'#f6e15a')+C(80,88,17,'#fff')+C(122,84,12,'#fff')+C(84,90,6,K,N)+C(119,86,5,K,N)+P('M68 118Q100 108 134 116Q124 156 98 154Q74 150 68 118Z','#4b2b6e')+P('M88 138Q104 128 116 142Q104 154 92 150Z','#ef7d9a',N),
+p:'Lo has nombrado tres veces sin querer y ahora no se va.',g:'Se instala en tu casa. Dice que solo son mil años.',c:'Atraviesa la piscina, el suelo y al vecino de abajo.',t:'Tienes un imán para la gente que se despide y sigue hablando en la puerta.'},
+{n:'Putin',d:()=>cuerpo('#24262e',{x:traje('#8d1f2d')})+cara('#f0cdb0')+pelo('#c9b28a','M58 94Q54 66 68 54L74 58Q64 70 63 94ZM142 94Q146 66 132 54L126 58Q136 70 137 94Z')+L('M72 46Q98 34 126 46M80 42Q100 36 120 41','#c9b28a',4)+P('M72 84H95L92 93H74ZM105 84H128L126 93H108Z','#fff')+C(86,88,4,'#3b6f9c',N)+C(114,88,4,'#3b6f9c',N)+L('M71 80L95 83M129 80L105 83','#a58a63',5)+nariz('#d8ab8a')+L('M88 122H112',K,4),
+p:'Mira la cuerda del vecino como si también fuera suya.',g:'Sonríe. Nadie lo había visto nunca y da más miedo.',c:'La piscina medía ocho metros. Su mesa era más larga.',t:'Te sientes cómodo en reuniones con mesas larguísimas y silencios todavía más largos.'},
+{n:'M. Rajoy',d:()=>cuerpo('#39465e',{x:traje('#3c78b8')})+cara('#efc6a6')+P('M59 90Q66 110 80 108Q100 100 120 108Q134 110 141 90Q144 144 100 146Q56 144 59 90Z','#e6e4df')+pelo('#4e443f','M57 82Q50 34 100 34Q150 34 143 82Q136 62 120 56Q92 60 78 54Q64 62 57 82Z')+ojos(86)+gafas('#5b4a3c')+L('M72 72Q82 66 92 72M108 72Q118 66 128 72','#4e443f',5)+nariz('#d9a585')+L('M86 120Q100 126 114 120','#b5655a',5),
+p:'Cuelga con calma, esperando a que el problema se resuelva solo.',g:'El problema se ha resuelto solo. Método confirmado.',c:'Cae a paso ligero, como quien sale a andar por la mañana.',t:'Tu estrategia favorita es no hacer nada, y te funciona más de lo que admites.'},
+{n:'Ábalos',d:()=>cuerpo('#3b3b45',{x:P('M82 142L100 172L118 142Z','#dfe8f2')})+E(100,94,47,49,'#e9ba95')+P('M57 104Q100 118 143 104Q142 143 100 144Q58 143 57 104Z','#b9aba2')+pelo('#8f8d8c','M53 88Q46 36 100 34Q154 36 147 88Q142 62 124 54Q100 46 76 54Q58 62 53 88Z')+ojos(86)+L('M74 98Q82 103 91 98M109 98Q118 103 126 98','#bd8a69',3)+cejas(76,'#5c5856',7)+nariz('#d79f78')+L('M84 124Q100 120 116 124',K,4),
+p:'Fue ministro de Transportes y hoy su único transporte es una cuerda.',g:'Pregunta si el rescate incluye billete de vuelta.',c:'Trayecto directo a la piscina, sin paradas y puntual.',t:'Eres de los que llevan a todo el mundo en coche y luego nadie pone gasolina.'},
+{n:'Cerdán',d:()=>cuerpo('#56606b',{x:P('M82 142L100 170L118 142Z','#fff')})+cara('#ecbf9c')+P('M60 102Q100 114 140 102Q138 138 100 139Q62 138 60 102Z','#a39a94')+pelo('#6e6a68','M58 80Q54 40 100 38Q146 40 142 80L134 60Q100 50 66 60Z')+ojos(86)+L('M72 75H93M107 75H128','#55504e',6)+nariz('#d9a27c')+L('M88 122Q100 126 112 122',K,4),
+p:'Fue secretario de Organización y no ha organizado ni su rescate.',g:'Abre una hoja de cálculo para apuntar quién tiró de la cuerda.',c:'La caída, eso sí, ha quedado muy bien organizada.',t:'Eres quien monta las cenas de grupo y acaba pagando la señal.'},
+{n:'Nacho Abad',d:()=>cuerpo('#2f5d8a',{x:P('M82 142L100 174L118 142Z','#fff')})+cara('#edbf98')+P('M60 100Q100 116 140 100Q138 138 100 139Q62 138 60 100Z','#8d6f5a')+pelo('#3a2a22','M58 82Q48 30 92 32Q112 16 138 34Q150 52 142 82Q138 64 126 58Q96 62 78 54Q64 64 58 82Z')+ojos(86)+L('M70 74Q82 64 92 73M108 73Q118 64 130 74','#3a2a22',5)+nariz('#d9a077')+P('M82 114Q100 110 118 114Q112 134 100 134Q88 134 82 114Z','#7c1f28')+L('M158 212L136 158',K,14)+L('M158 212L136 158','#555b66',6)+E(131,146,13,16,'#d92b2b')+R(120,162,24,14,'#fff'),
+p:'Lleva veinte minutos retransmitiendo en directo su propia cuerda.',g:'Conecta en directo con quien lo ha salvado: tú.',c:'Última hora: el agua está mojada. Ampliamos en un momento.',t:'Pones la tele de fondo «solo un rato» y acabas opinando a gritos.'},
+{n:'Salva, el malo',d:()=>cuerpo('#ef7d3c',{l:'#3e7cb1',x:[[72,162],[122,170],[80,214],[126,212],[100,176]].map(a=>C(...a,6,'#ffe27a','stroke-width="2"')).join('')})+R(68,224,29,30,'#fff')+L('M70 233L95 240M70 246L95 236','#bcbcbc',3)+cara('#eebd95')+P('M57 74Q56 34 100 34Q144 34 143 74Z','#2f8f83')+P('M54 70Q100 58 150 70Q176 74 178 84Q140 84 100 78Q74 78 54 82Z','#247268')+P('M64 86H97L93 104H70ZM103 86H136L130 104H107Z',K)+L('M96 89H104',K,5)+L('M72 91L82 91M111 91L121 91','#8fb',3)+L('M84 118Q104 130 118 112',K,4)+R(4,204,44,34,'#fff')+L('M11 214H40M11 222H36M11 230H28','#7a8794',3),
+p:'Hoy no podía caerse: tiene médico, fontanero y un paquete que recoger.',g:'Te lo agradecería, pero justo le ha surgido una cosa.',c:'Por una vez ha llegado puntual a algún sitio.',t:'Le salvas porque te cae bien. El lunes su trabajo lo haces tú.'},
+{n:'Técnico del SAI',d:()=>cuerpo('#3568b8',{x:R(74,164,52,20,'#f6e15a')+`<text x="100" y="180" font-size="16" font-weight="800" text-anchor="middle" fill="${K}" stroke="none" font-family="Karla,sans-serif">SAI</text>`})+cara('#f2c8a4')+P('M56 72Q58 30 100 30Q142 30 144 72Q100 60 56 72Z','#d92b2b')+P('M44 74Q50 62 76 64L72 74Z','#a81f1f')+E(82,88,12,12,'#fff')+E(118,88,12,12,'#fff')+C(77,85,4,K,N)+C(124,92,4,K,N)+L('M70 70Q80 62 92 70M108 66Q120 58 130 68','#6b4a30',5)+nariz('#dba37b')+E(100,122,8,6,'#7c1f28')+L('M42 211Q10 220 20 250Q40 274 60 250','#333',6)+L('M158 211Q196 214 184 178','#333',6)+R(174,156,20,22,'#e9e9e9')+L('M180 156V146M188 156V146',K,4)+`<text x="152" y="52" font-size="40" fill="#fff" stroke-width="3" font-family="Lilita One,Impact,sans-serif">?</text>`,
+p:'No sabe qué es un SAI, ni qué hace aquí, ni quién ha apagado la luz.',g:'Pregunta si ya puede enchufarlo. Era él quien lo desenchufó.',c:'Iba a mirar el cable. El cable era la cuerda.',t:'Crees que todo se arregla apagando y encendiendo. Y casi siempre aciertas.'},
+{n:'Z1',d:()=>P('M150 40Q186 90 178 180Q172 250 152 268Q134 220 134 150Q134 80 150 40Z','#37b3c4')+L('M154 60Q162 150 153 250','#fff',5)+cuerpo('#f4d35e',{l:'#e2573b',s:'#d9975f',z:'#fff',x:`<text x="100" y="182" font-size="30" text-anchor="middle" fill="${K}" stroke="none" font-family="Lilita One,Impact,sans-serif">Z1</text>`})+cara('#dfa06a')+pelo('#8a5a2c','M56 88Q44 34 98 32Q156 30 144 88Q140 66 124 58Q104 68 84 54Q66 62 56 88Z')+P('M62 48H97L93 62H68ZM103 48H138L132 62H107Z','#2a2a33')+L('M96 51H104',K,5)+ojos(90)+L('M70 80Q82 74 92 80M108 76Q120 66 130 74','#6b431e',5)+nariz('#c58550')+P('M80 114Q100 122 122 110Q116 132 98 130Q84 128 80 114Z','#fff'),
+p:'Corrige tu pronunciación de «help» mientras cuelga.',g:'Actually, en California la gente se salva de otra manera.',c:'Cae explicando que en San Diego el agua está mejor.',t:'Dices «meeting», «feedback» y «random» sin que nadie te apunte con una pistola de agua.'},
+{n:'Arbeloa',d:()=>cuerpo('#f4f5f7',{l:'#2b3352',z:'#e2573b',x:P('M84 140L100 158L116 140Z','#2b3352')+L('M88 146Q90 168 100 172Q110 168 112 146','#d92b2b',3)+C(100,175,6,'#f0c33a')})+cara('#e8b88f')+P('M59 94Q66 110 80 108Q100 100 120 108Q134 110 141 94Q142 138 100 142Q58 138 59 94Z','#4a372c')+pelo('#33261f','M58 80Q52 36 100 34Q148 36 142 80L134 60Q116 48 98 52Q78 50 66 60Z')+ojos(86)+cejas(76,'#33261f',5)+nariz('#d39a70')+L('M86 119Q100 124 114 119','#e0a090',5)+C(28,250,19,'#fff')+P('M28 241L36 247L33 257H23L20 247Z',K),
+p:'Defiende su cuerda como si fuera la banda derecha.',g:'Lo celebra como un gol en el minuto 93.',c:'Se tira al suelo a despejar y no había suelo.',t:'Valoras más a quien defiende al equipo que a quien se lleva las portadas.'},
+{n:'Trump',d:()=>cuerpo('#25365e',{s:'#f0b27a',x:P('M82 142L100 178L118 142Z','#fff')+P('M94 146h12l5 68-11 12-11-12z','#d92b2b')})+E(100,92,44,48,'#f2a65e')+E(83,87,13,9,'#fbd3a4',N)+E(117,87,13,9,'#fbd3a4',N)+P('M54 90Q46 52 60 40Q90 12 140 24Q172 34 158 56Q152 64 146 88Q142 70 134 62Q100 74 62 60Q58 74 54 90Z','#f6d264')+L('M66 50Q104 28 150 42M64 58Q104 44 146 52','#d3a433',3)+ojos(88)+cejas(78,'#d9a83c',6)+nariz('#d98c48')+E(100,121,10,7,'#b5564a'),
+p:'Cuelga de la cuerda más grande de la historia. Mide dos metros.',g:'Pide que le pongan su nombre a la polea, en letras doradas.',c:'El flequillo llega al agua tres segundos después que él.',t:'Lo tuyo es siempre lo mejor, lo más grande y lo más caro. Sobre todo la tortilla.'},
+{n:'Puigdemont',d:()=>cuerpo('#2d3440',{x:traje('#6b7f96')})+cara('#efc7a4')+ojos(90)+gafas('#26262c')+pelo('#4a372b','M52 98Q40 28 100 28Q160 28 148 98Q144 88 140 78Q120 80 108 70Q88 82 62 76Q56 86 52 98Z')+L('M64 66Q84 44 112 42M100 66Q124 60 138 68','#2f221a',3)+nariz('#d8a582')+L('M84 118Q100 128 116 118',K,4)+R(150,202,42,32,'#a3683a')+L('M162 202V194H180V202',K,4)+L('M150 216H192','#6d4020',4),
+p:'Acaba de aparecer y ya tiene la maleta hecha.',g:'Saluda desde la polea. Parpadeas y ya no está.',c:'Se hunde la maleta. De él, ni rastro.',t:'Eres experto en irte de las fiestas sin despedirte de nadie.'},
+{n:'Elon Musk',d:()=>cuerpo('#1f2025',{s:'#f0cbb0',x:P('M100 156Q114 168 110 192H90Q86 168 100 156Z','#f1f3f5','stroke-width="3"')+C(100,176,5,'#4aa3d8','stroke-width="2"')+P('M92 192L100 208L108 192Z','#ef7d2c','stroke-width="3"')})+cara('#f1cdb3')+pelo('#4b352a','M57 82Q46 40 78 36Q104 22 130 36Q152 46 143 82Q138 62 124 56Q100 64 80 52Q64 62 57 82Z')+ojos(87,'#fff','#4b7a5a')+L('M70 76Q82 70 92 76M108 76Q118 70 130 76','#4b352a',5)+nariz('#d9aa8c')+L('M82 116Q98 128 120 112',K,4),
+p:'Ha comprado la cuerda por una fortuna y ahora quiere cambiarle el nombre.',g:'Promete una cuerda que se conduce sola. Para el año que viene.',c:'Despegue impecable. El aterrizaje, en la próxima versión.',t:'Compras cacharros carísimos a las tres de la mañana y los estrenas sin leer nada.'},
+{n:'El brujo rencoroso',d:()=>capa('#1f6b5c')+cuerpo('#2c8a74',{s:'#d8b6e0',m:'#d8b6e0',x:L('M100 150V222','#f6e15a',5)})+cara('#d8b6e0')+P('M56 100Q58 118 78 116Q100 110 122 116Q142 118 144 100Q150 150 104 196Q60 156 56 100Z','#ef8a3a')+P('M34 72Q100 46 166 72Q134 86 100 82Q66 86 34 72Z','#1f6b5c')+P('M60 68Q72 30 60 6Q84 -4 104 16Q134 30 140 68Q100 56 60 68Z','#2c8a74')+C(60,8,9,'#f6e15a')+ojos(92,'#fff7c4')+cejas(84,'#c2611c',6)+P('M98 92Q126 98 124 116Q112 124 94 112Z','#c594d0')+L('M84 124Q100 118 114 126',K,4)+L('M166 236L150 178','#6b3b2a',7)+C(149,174,8,'#f6e15a'),
+p:'Lleva una lista de rencores desde 1482. Acabas de entrar tú.',g:'Tacha tu nombre de la lista. A lápiz, por si acaso.',c:'Intenta un hechizo de volar y le sale uno de croquetas.',t:'Perdonas, pero apuntas la fecha, la hora y lo que llevaba puesto.'}
+];
+const dib=(m,vb='0 0 200 280',soga=1)=>`<svg viewBox="${vb}" aria-hidden="true" stroke="${K}" stroke-width="4" stroke-linejoin="round">${soga?`<g class="soga">${L('M52 -900V196M148 -900V196',K,11)+L('M52 -900V196M148 -900V196','#ecd09a',5)}</g>`:''}${m.d()}${soga?lazo:''}</svg>`;
+const gotas=[[-80,-90],[-45,-140],[-12,-110],[22,-150],[52,-105],[84,-80]].map(a=>`<span class="gota" style="--x:${a[0]}px;--y:${a[1]}px"></span>`).join('');
+// --- partida: orden de los 16 y lista de elecciones; todo lo demás se calcula ---
+let S,t=0,G={};
+const TURNO=5,
+save=()=>{try{localStorage.setItem('salva-ael-malo-3',JSON.stringify(S))}catch(e){}},
+mezcla=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+// los de la partida anterior no repiten en la siguiente
+nueva=()=>{const x=S?S.o:[];S={o:mezcla(M.map((_,i)=>i).filter(i=>!x.includes(i))).slice(0,TURNO),e:[]}},
+vale=s=>s&&Array.isArray(s.o)&&s.o.length===TURNO&&new Set(s.o).size===TURNO&&s.o.every(i=>M[i])&&Array.isArray(s.e)&&s.e.length<TURNO&&s.e.every(x=>x===0||x===1);
+// el salvado se queda en su lado; en el hueco del otro entra el siguiente
+function mira(){const par=[S.o[0],S.o[1]],f=[];let n=2;for(const x of S.e){f.unshift(par[1-x]);if(n===TURNO)return{gan:par[x],f};par[1-x]=S.o[n++]}return{par,f,sig:S.e.length?S.e[S.e.length-1]:-1}}
+function pinta(){clearTimeout(t);t=0;G=mira();const fin=G.gan!=null;$('juego').hidden=fin;$('fin').hidden=!fin;$('esc').className='';
+if(fin)return final();
+$('ronda').textContent=`Elección ${S.e.length+1} de ${TURNO-1}`;
+$('atras').disabled=!S.e.length;
+G.par.forEach((id,i)=>{const m=M[id],b=$('l'+i);q=i===G.sig,x=q?m.g:m.p;b.className=q?'lado queda':'lado';b.setAttribute('aria-label',`Salvar a ${m.n}. ${x}`);
+b.innerHTML=`<span class="v">${dib(m)}</span>${gotas}<span class="sello">¡Salvado!</span><span class="txt"><span class="nom">${m.n}</span><span class="dice">${x}</span><span class="sal">${q?'Salvar otra vez':'Salvar'}</span></span>`});}
+function elige(x){if(t){pinta();return}if(!G.par)return;
+const a=M[G.par[x]],b=M[G.par[1-x]];S.e.push(x);save();$('esc').className='ya';$('atras').disabled=true;
+$('l'+x).classList.add('gana');$('l'+(1-x)).classList.add('cae');
+$('l'+x).querySelector('.dice').textContent=`${a.g}`;$('l'+(1-x)).querySelector('.dice').textContent=`${b.c}`;
+$('voz').textContent=`Salvas a ${a.n}. Cae ${b.n}.`;t=setTimeout(pinta,2600)}
+function final(){const m=M[G.gan],s=M[G.f[0]];scrollTo(0,0);
+$('fin').innerHTML=`<div class="arr">${dib(m,'0 0 200 280',0)}<div id="carta"><p>Te quedas con</p><h2>${m.n}</h2><p>${m.t}</p><p>El último en caer: <b>${s.n}</b>.</p><div class="bot"><button type="button" id="otra">Otra partida</button><button type="button" id="copia">Copiar resultado</button></div></div></div><section id="ahog"><h2>Los que dejaste caer</h2><ul>${G.f.map(i=>`<li>${dib(M[i],'30 14 140 140',0)}${M[i].n}</li>`).join('')}</ul><p id="nota">Sátira con caricaturas: las escenas son inventadas.</p></section>`;
+$('otra').onclick=()=>{nueva();save();pinta();$('l0').focus({preventScroll:true})};
+$('copia').onclick=async e=>{const b=e.currentTarget,x=`Salva æl malo: me quedo con ${m.n}. El último en caer ha sido ${s.n}. ${m.t} ¿Y tú, a quién salvas?`;
+try{await navigator.clipboard.writeText(x);b.textContent='Copiado'}catch(_){const p=document.createElement('p');p.textContent=x;p.style.userSelect='all';b.parentNode.before(p);b.textContent='Cópialo de aquí arriba'}}}
+$('l0').onclick=()=>elige(0);$('l1').onclick=()=>elige(1);
+$('atras').onclick=()=>{S.e.pop();save();pinta()};
+addEventListener('keydown',e=>{if($('juego').hidden||e.repeat)return;if(e.key==='ArrowLeft')elige(0);if(e.key==='ArrowRight')elige(1)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const va=d=>{let s=d;if(!vale(s))try{s=JSON.parse(localStorage.getItem('salva-ael-malo-3'))}catch(e){}if(vale(s)&&(s.e.length<TURNO-1||s===d))S=s;else nueva();pinta()};
+hot?.ready?hot.ready(va):va(hot?.data);
+}
+</script></body></html>

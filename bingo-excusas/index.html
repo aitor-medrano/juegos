@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bingo de excusas</title>
+<meta name="claude:search" content="Bingo de bar en español para un grupo de compañeros que quedan a almorzar los viernes. Cada jugador tiene su cartón de nueve casillas con excusas y frases típicas; se apunta lo que se ha dicho cada viernes y gana quien completa el cartón, que se lleva un café pagado. Lleva acta por viernes e historial de cafés. Aspecto de bar de toda la vida, mostaza y granate, con cuatro amigos en la barra y un hueco vacío. También: tarjeta de bingo, bullshit bingo, porra de excusas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fuentes/alfa-slab-one-latin-ext-1.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fuentes/alfa-slab-one-latin-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(../fuentes/archivo-latin-ext-20.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url(../fuentes/archivo-latin-21.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{color-scheme:light;--mos:#f3b52b;--gra:#6d1526;--osc:#3a0a14;--pap:#fff8e6;--azu:#1c49b8;--tin:#2b0d12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--gra);color:var(--tin);font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:24px}h3{font-size:18px}p{margin:0}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.in{max-width:1160px;margin:auto}
+#juego{background:var(--mos)}
+#juego .in{display:grid;gap:22px;grid-template:"top" "card" "tab"/minmax(0,1fr)}
+#top{grid-area:top}#card{grid-area:card}#tab{grid-area:tab}
+@media(min-width:900px){#juego .in{grid-template:"top card" auto "tab card" 1fr/minmax(0,1fr) minmax(0,1.02fr);column-gap:44px}#card{position:sticky;top:20px;align-self:start}}
+#top p{margin-top:8px;max-width:52ch}
+#bar{position:relative;margin-top:14px;border-radius:14px;overflow:hidden;border:4px solid var(--osc)}
+#bar svg{display:block;width:100%;height:auto}
+#globo{position:absolute;right:2%;top:9%;width:31%;background:var(--pap);border-radius:14px;padding:8px 10px;font-weight:700;font-size:clamp(13px,1.9vw,16px);line-height:1.2;text-align:center}
+#globo::after{content:"";position:absolute;left:50%;top:99%;border:9px solid transparent;border-top-color:var(--pap);border-bottom:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;background:var(--gra);color:var(--pap)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--azu);outline-offset:2px}
+.acta :focus-visible{outline-color:var(--mos)}
+input{min-height:44px;border:2px solid var(--gra);border-radius:10px;padding:8px 12px;background:var(--pap);width:100%}
+form{display:flex;gap:8px}form button{flex:none}
+.vie{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.vie strong{flex:1;text-align:center;font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;font-size:19px;line-height:1.15}
+.vie button{width:48px;font-size:22px;padding:0}
+#jug{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#jug button{background:transparent;color:var(--tin);box-shadow:inset 0 0 0 2px var(--gra)}
+#jug button[aria-pressed=true]{background:var(--gra);color:var(--pap)}
+#jug span{font-weight:500;margin-left:6px}
+.carton{background:var(--pap);border-radius:16px;margin:16px 0 10px;padding:clamp(12px,2vw,20px);box-shadow:0 7px 0 var(--osc)}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.cab h2{overflow-wrap:anywhere}.cab b{flex:none;font-size:15px}
+#cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--gra);border-radius:8px;overflow:hidden;background:var(--gra);gap:2px}
+#cas button{position:relative;isolation:isolate;aspect-ratio:1;border-radius:0;background:var(--pap);color:var(--tin);padding:6px clamp(8px,1.4vw,20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.12;font-size:clamp(13px,1.9vw,17px);font-weight:650;font-stretch:80%;text-align:center}
+#cas button:focus-visible{outline-offset:-5px;z-index:2}
+#cas i{font:400 clamp(22px,3.6vw,34px)/1 "Alfa Slab One",Rockwell,serif;color:var(--gra)}
+#cas .si{background:#ffdc85}
+#cas .si::before{content:"";position:absolute;z-index:-1;inset:6%;border-radius:50%;border:clamp(5px,.9vw,9px) solid var(--azu);opacity:.42;transform:rotate(var(--g)) scale(1,.95);border-top-width:3px}
+#cas .lin{background:var(--mos)}
+#cas .lib{background:var(--gra);color:var(--pap)}#cas .lib i{color:var(--mos)}#cas .lib::before{border-color:var(--mos)}
+#gana{background:var(--azu);color:#fff;border-radius:14px;padding:16px;margin-top:16px}
+#gana p{margin:6px 0 12px}#gana button{background:#fff;color:var(--azu)}
+.pie{font-size:15px;margin-top:16px}
+#bom{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin:12px 0}
+#bom button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--pap);color:var(--tin);line-height:1.2;font-weight:600;padding:6px 12px 6px 6px}
+#bom i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gra);color:var(--pap);display:grid;place-items:center;font:400 14px/1 "Alfa Slab One",serif}
+#bom button[aria-pressed=true]{background:var(--azu);color:#fff}#bom button[aria-pressed=true] i{background:#fff;color:var(--azu)}
+.acta{color:var(--pap)}
+.acta .in{display:grid;gap:36px}
+@media(min-width:760px){.acta .in{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.acta ol,.acta ul{list-style:none;margin:14px 0;padding:0}
+.acta li{padding:12px 0;border-top:1px solid #a5485a}.acta li b{display:block;color:var(--mos);font-size:17px}
+.acta button{background:var(--mos);color:var(--tin)}
+.acta .flo{background:transparent;color:var(--pap);box-shadow:inset 0 0 0 2px #d98797}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#est{margin-top:18px;font-size:15px;color:#f4d3d3}
+#avi{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--tin);color:var(--pap);padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;border:2px solid var(--mos)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.hum{animation:h 3.5s ease-in-out infinite alternate}@keyframes h{to{transform:translateY(-5px)}}}
+</style></head><body>
+<main>
+<section class="band" id="juego"><div class="in">
+ <div id="top">
+  <h1>Bingo de excusas</h1>
+  <p>Cada viernes se apunta lo que suelta para no venir a almorzar. Quien completa el cartón gana, y el café lo paga él.</p>
+  <div id="bar"><svg id="esc" viewBox="0 0 600 262" role="img" aria-label="Cuatro amigos en la barra de un bar con su café y un hueco vacío a la derecha"></svg><div id="globo"></div></div>
+ </div>
+ <div id="card">
+  <div id="jug"></div>
+  <form id="alta"><input id="nom" maxlength="18" autocomplete="off" aria-label="Nombre del jugador" placeholder="Nombre del jugador"><button>Dame cartón</button></form>
+  <div id="gana" hidden></div>
+  <div class="carton"><div class="cab"><h2 id="tit"></h2><b id="pro"></b></div><div id="cas"></div></div>
+  <p class="pie" id="nota"></p>
+ </div>
+ <div id="tab">
+  <div class="vie"><button id="ant" aria-label="Viernes anterior">‹</button><strong id="dia"></strong><button id="sig" aria-label="Viernes siguiente">›</button></div>
+  <h2>¿Qué ha dicho?</h2>
+  <div id="bom"></div>
+  <form id="otra"><input id="exc" maxlength="40" autocomplete="off" aria-label="Excusa nueva" placeholder="Una excusa nueva"><button>Apuntar</button></form>
+  <p class="pie">Las excusas nuevas quedan en el acta y entran en el siguiente reparto de cartones.</p>
+ </div>
+</div></section>
+<section class="band acta"><div class="in">
+ <div><h2>Acta de los viernes</h2><ol id="act"></ol><button id="cop">Copiar resumen para el grupo</button></div>
+ <div><h2>Cafés que debe</h2><ul id="caf"></ul>
+  <div class="fila"><button class="flo" id="rep">Repartir cartones nuevos</button><button class="flo" id="qui"></button></div>
+  <p id="est"></p></div>
+</div></section>
+</main>
+<div id="avi" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i), H=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// [en el cartón, lo que dice en el globo]. 1-5: las clásicas; 6-12: otras excusas; 13-20: frases y mañas
+const EX=[['El veterinario','Hoy no, que tengo veterinario'],['El podólogo','Tengo podólogo, de verdad'],['El fisio','Me ha dado hora el fisio'],['Regalos con su madre','Acompaño a mi madre a por regalos'],['Recoger a su novia','Viene mi novia y voy a por ella'],
+['El dentista','Tengo dentista, no me esperéis'],['Espera un paquete','Me traen un paquete y no hay nadie'],['La ITV del coche','Hoy me toca la ITV'],['Reunión que se alarga','Esta reunión no se acaba'],['Se ha traído táper','Es que me he traído táper'],['Ha desayunado tarde','He desayunado hace nada'],['No vio el mensaje','Uy, lo leo ahora'],
+['«Empezad sin mí»','Empezad sin mí'],['«La semana que viene, seguro»','La semana que viene, seguro'],['«Me paso al café»','Me paso al café'],['«¿Pero era hoy?»','¿Pero era hoy?'],['Avisa cinco minutos antes','Chicos, al final no llego'],['Audio de más de un minuto','Os mando audio y os explico'],['Pone un pulgar y no viene','Vale, vale. Pulgar arriba'],['Dos excusas a la vez','Y además tengo otra cosa']];
+const DIA=864e5, iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mas=(s,n)=>{const[a,m,d]=s.split('-').map(Number);return iso(new Date(a,m-1,d+n))};
+const fmt=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})};
+const hoy=()=>iso(new Date()), ult=()=>mas(hoy(),-((new Date().getDay()+2)%7));
+let S={players:{},calls:{},wins:{},game:{}}, db=null, listo=false, solo=false, fri=ult(), yo=null, arma='', tAvi, tArma;
+const KEY='bingo-excusas-v1';
+const lee=k=>{try{return localStorage.getItem(k)}catch{return null}}, pon=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+yo=lee(KEY+'-yo');
+const avisa=t=>{$('avi').textContent=t;$('avi').hidden=false;clearTimeout(tAvi);tAvi=setTimeout(()=>$('avi').hidden=true,4000)};
+
+// Guardado: base compartida si la hay; si no, este navegador
+async function graba(col,id,val){
+  if(!listo)return avisa('Un segundo, que aún estoy cargando el acta.'),false;
+  if(solo){val?S[col][id]=val:delete S[col][id];const ok=pon(KEY,JSON.stringify(S));pinta();if(!ok)avisa('Este navegador no deja guardar: se perderá al cerrar.');return true}
+  try{const r=db.doc(col+'/'+id);await(val?r.set(val):r.delete());return true}
+  catch(e){avisa(e?.code==='invalid_argument'?'Puedes mirar el bingo, pero no tienes permiso para apuntar.':'No se ha podido guardar. Prueba otra vez.');return false}
+}
+function local(){solo=true;listo=true;try{const g=JSON.parse(lee(KEY)||'null');if(g)S={...S,...g}}catch{}pinta()}
+async function arranca(){
+  pinta();
+  if(!window.claude?.use)return local();
+  db=await window.claude.use('db').catch(()=>null);
+  if(!db)return local();
+  const ok=new Set, t=setTimeout(()=>{$('est').textContent='El acta tarda en llegar. Sigo intentándolo.'},10000);
+  for(const c of Object.keys(S))db.collection(c).onSnapshot(q=>{
+    S[c]=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));
+    if(!q.metadata.fromCache)ok.add(c);
+    if(ok.size===4&&!listo){listo=true;clearTimeout(t)}
+    pinta();
+  },()=>{clearTimeout(t);listo=false;pinta();$('est').textContent='Se ha perdido la conexión con el acta. Recarga la página para seguir.'});
+}
+
+// Reglas
+const ronda=()=>S.game.main?.n||1, extra=()=>S.game.main?.extra||[];
+const todas=()=>[...EX,...extra().map(t=>[t,t])];
+const azar=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const clave=n=>n.trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
+function carton(nom){
+  const r=azar(clave(nom)+'#'+ronda()), saca=(a,n)=>{a=[...a];const o=[];while(o.length<n)o.push(a.splice(r()*a.length|0,1)[0]);return o};
+  const nums=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  const c=saca([...saca(nums(1,5),2),...saca([...nums(6,12),...extra().map((_,i)=>21+i)],3),...saca(nums(13,20),3)],8);
+  c.splice(4,0,0);return c;
+}
+const cantos=()=>Object.values(S.calls).filter(c=>c.r===ronda());
+function salidas(){const m={};for(const c of cantos())if(c.ex&&(!m[c.ex]||c.d<m[c.ex]))m[c.ex]=c.d;return m}
+const LIN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function estado(nom,m){const c=carton(nom),si=c.map(x=>!x||!!m[x]);return{c,si,n:si.filter(Boolean).length-1,lin:LIN.filter(l=>l.every(i=>si[i])),fin:si.every(Boolean)?c.map(x=>m[x]||'').sort().pop():null}}
+const jugadores=()=>Object.entries(S.players).map(([id,p])=>({id,...p})).sort((a,b)=>a.t-b.t);
+function ganan(m){const f=jugadores().map(p=>({...p,...estado(p.name,m)})).filter(p=>p.fin);const d=f.map(p=>p.fin).sort()[0];return{d,g:f.filter(p=>p.fin===d).map(p=>p.name)}}
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+const nombre=c=>c.txt||todas()[c.ex-1]?.[0]||'';
+
+async function canta(ex){
+  const id='r'+ronda()+'-'+fri+'-'+ex, m=salidas();
+  if(S.calls[id])return graba('calls',id,null);
+  await graba('calls',id,{r:ronda(),d:fri,ex,txt:todas()[ex-1][0],t:Date.now()})&&m[ex]&&avisa('Repite excusa: ya salió el '+fmt(m[ex])+'.');
+}
+
+function pinta(){
+  const k=document.activeElement?.dataset?.k, m=salidas(), js=jugadores();
+  if(!js.some(p=>p.id===yo)&&listo)yo=js[0]?.id||null;
+  const p=js.find(p=>p.id===yo), e=estado(p?p.name:'Muestra',m);
+  $('jug').innerHTML=js.map(j=>`<button data-k="j${H(j.id)}" data-j="${H(j.id)}" aria-pressed="${j.id===yo}">${H(j.name)}<span>${estado(j.name,m).n}/8</span></button>`).join('');
+  $('jug').hidden=!js.length;
+  $('tit').textContent=p?p.name:'Cartón de muestra';
+  $('pro').textContent=e.fin?'¡Bingo!':(e.lin.length?'¡Línea! ':'')+e.n+' de 8';
+  $('cas').innerHTML=e.c.map((x,i)=>{const cl=(e.si[i]?'si ':'')+(e.lin.some(l=>l.includes(i))?'lin ':'')+(x?'':'lib');
+    return`<button data-k="c${i}" ${x?`data-x="${x}"`:'disabled style="opacity:1"'} class="${cl}" style="--g:${(i*67+x*31)%360}deg" aria-pressed="${e.si[i]}">${x?`<i>${x}</i>${H(todas()[x-1][0])}`:'<i>Gratis</i>Dijo que venía'}</button>`}).join('');
+  $('nota').textContent=p?'Toca una casilla cuando la diga. Se marca en todos los cartones que la tengan.':'Escribe tu nombre para tener tu propio cartón. Con el mismo nombre sale siempre el mismo.';
+  const w=ganan(m);$('gana').hidden=!w.d;
+  if(w.d)$('gana').innerHTML=`<h2>¡Bingo de ${H(lista(w.g))}!</h2><p>Completado el ${H(fmt(w.d))}. El café lo paga el de las excusas.</p><button id="otr" data-k="otr">Apuntar el café y repartir de nuevo</button>`;
+  $('dia').textContent=fmt(fri);$('sig').disabled=fri>=mas(ult(),7);
+  $('bom').innerHTML=todas().map((x,i)=>`<button data-k="b${i}" data-x="${i+1}" aria-pressed="${!!S.calls['r'+ronda()+'-'+fri+'-'+(i+1)]}"><i>${i+1}</i>${H(x[0])}</button>`).join('');
+  const cs=Object.entries(S.calls).map(([id,c])=>({id,...c})).sort((a,b)=>b.d.localeCompare(a.d)||a.t-b.t), ds=[...new Set(cs.map(c=>c.d))];
+  $('act').innerHTML=ds.map(d=>`<li><b>${H(fmt(d))}</b>${cs.filter(c=>c.d===d).map(c=>H(nombre(c))+(c.ex?'':` <button class="flo" data-q="${H(c.id)}" data-k="q${H(c.id)}" aria-label="Quitar ${H(c.txt)}">Quitar</button>`)).join(' · ')}</li>`).join('')||'<li>Todavía no hay nada apuntado. El viernes caerá la primera.</li>';
+  $('cop').disabled=!ds.length;
+  const u=cs.filter(c=>c.d===ds[0]).sort((a,b)=>b.t-a.t)[0];
+  $('globo').textContent=u?(u.ex&&todas()[u.ex-1]?.[0]===u.txt?todas()[u.ex-1][1]:u.txt):'Id pidiendo, que ahora voy';
+  $('caf').innerHTML=Object.values(S.wins).sort((a,b)=>b.r-a.r).map(x=>`<li><b>${H(lista(x.names))}</b>Bingo del ${H(fmt(x.d))}</li>`).join('')||'<li>De momento, ninguno.</li>';
+  $('rep').textContent=arma==='rep'?'¿Seguro? Se desmarca todo':'Repartir cartones nuevos';$('rep').hidden=!!w.d;
+  $('qui').hidden=!p;$('qui').textContent=p?(arma==='qui'?'¿Seguro que lo quito?':'Quitar a '+p.name):'';
+  $('est').textContent=!listo?'Cargando el acta…':solo?'Se guarda solo en este navegador.':'Se guarda para todos los que abren esta página con su cuenta.';
+  if(k)document.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});
+}
+const segura=(q,f)=>{if(arma===q){arma='';clearTimeout(tArma);f()}else{arma=q;clearTimeout(tArma);tArma=setTimeout(()=>{arma='';pinta()},4000)}pinta()};
+async function reparte(){
+  const n=ronda(), w=ganan(salidas()), ya=new Set(EX.map(x=>clave(x[0])));
+  const nue=[...extra(),...cantos().filter(c=>!c.ex).map(c=>c.txt)].filter(t=>!ya.has(clave(t))&&ya.add(clave(t)));
+  if(w.d&&!await graba('wins','r'+n,{r:n,names:w.g,d:w.d}))return;
+  if(await graba('game','main',{n:n+1,extra:nue}))avisa('Cartones nuevos para todos.');
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x)canta(+d.x);
+  else if(d.j){yo=d.j;pon(KEY+'-yo',yo);pinta()}
+  else if(d.q)graba('calls',d.q,null);
+  else if(b.id==='ant'){fri=mas(fri,-7);pinta()}
+  else if(b.id==='sig'){fri=mas(fri,7);pinta()}
+  else if(b.id==='otr')reparte();
+  else if(b.id==='rep')segura('rep',reparte);
+  else if(b.id==='qui')segura('qui',()=>graba('players',yo,null));
+  else if(b.id==='cop'){
+    const d=Object.values(S.calls).map(c=>c.d).sort().pop(), m=salidas(), js=jugadores().map(p=>({...p,...estado(p.name,m)})).sort((a,b)=>b.n-a.n), w=ganan(m);
+    const t=`Bingo de excusas, ${fmt(d)}\nHa dicho: ${Object.values(S.calls).filter(c=>c.d===d).sort((a,b)=>a.t-b.t).map(nombre).join(', ')}.\n`+js.map(j=>`${j.name}: ${j.n} de 8`).join('\n')+(w.d?`\n¡Bingo de ${lista(w.g)}! Le toca pagar el café.`:'');
+    navigator.clipboard?.writeText(t).then(()=>avisa('Copiado. Pégalo en el grupo.'),()=>avisa('Este navegador no me deja copiar.'));
+  }
+});
+$('alta').addEventListener('submit',async ev=>{ev.preventDefault();const n=$('nom').value.trim().replace(/\s+/g,' ');if(!n)return $('nom').focus();
+  const id='p'+[...new TextEncoder().encode(clave(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(!S.players[id]&&!await graba('players',id,{name:n,t:Date.now()}))return;
+  yo=id;pon(KEY+'-yo',id);$('nom').value='';pinta()});
+$('otra').addEventListener('submit',async ev=>{ev.preventDefault();const t=$('exc').value.trim();if(!t)return $('exc').focus();
+  const i=todas().findIndex(x=>clave(x[0])===clave(t));
+  if(i>=0){if(S.calls['r'+ronda()+'-'+fri+'-'+(i+1)])avisa('Esa ya está apuntada este viernes.');else await canta(i+1);$('exc').value='';return}
+  if(await graba('calls','r'+ronda()+'-'+fri+'-n'+Date.now(),{r:ronda(),d:fri,ex:0,txt:t,t:Date.now()})){$('exc').value='';avisa('Excusa nueva apuntada en el acta.')}});
+
+// La barra
+{const pers=(x,piel,pelo,rop,f,y)=>`<g transform="translate(${x} ${y})"><path d="M-46 130V70Q-44 40 0 38Q44 40 46 70V130Z" fill="${rop}"/><path d="M14 39Q44 42 46 70V130H22Z" fill="#000" opacity=".15"/><path d="M-11 22H11V42Q0 54-11 42Z" fill="${piel}"/><path d="M-11 27Q0 38 11 27V34Q0 42-11 34Z" fill="#000" opacity=".15"/><ellipse rx="26" ry="30" fill="${piel}"/>${f.replaceAll('PELO',pelo)}<circle cx="-7" cy="-1" r="2.8" fill="#2b0d12"/><circle cx="13" cy="-1" r="2.8" fill="#2b0d12"/><path d="M-13-9q6-4 11-1M8-10q6-3 10 1" stroke="${pelo}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3 1q6 7 0 8" stroke="#000" opacity=".3" stroke-width="2.5" fill="none"/></g>`;
+const cafe=x=>`<g transform="translate(${x} 186)"><ellipse cy="27" rx="30" ry="6" fill="#fff8e6"/><path d="M-15-8H15L11 25H-11Z" fill="#fff" opacity=".55"/><path d="M-14 0H14L11 25H-11Z" fill="#5a2a12"/><path d="M-14 0H14L13.200 7H-13.200Z" fill="#dba765"/><path class="hum" d="M-5-14q-6-8 0-15t0-15M6-14q-6-8 0-15" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+let s='<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#e8f0ee"/><stop offset="1" stop-color="#b9d3dc"/></linearGradient><pattern id="az" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0H40V40H0Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 8L32 20L20 32L8 20Z" fill="#1c49b8" opacity=".22"/></pattern></defs><path d="M0 0H600V262H0Z" fill="url(#g1)"/><path d="M0 0H600V262H0Z" fill="url(#az)"/><path d="M0 0H600V20H0Z" fill="#6d1526"/>';
+for(const x of[111,305])s+=`<path d="M${x} 20V34" stroke="#3a0a14" stroke-width="3"/><path d="M${x-28} 56Q${x-24} 34 ${x} 33Q${x+24} 34 ${x+28} 56Z" fill="#6d1526"/><ellipse cx="${x}" cy="56" rx="13" ry="6" fill="#ffe9a8"/>`;
+s+=pers(62,'#f0b98f','#3b2016','#1c49b8','<path d="M-28 0Q-32-36 0-37Q32-36 28 0Q22-18 4-19Q-18-18-28 0Z" fill="PELO"/><path d="M-6 13q9 9 17 0" stroke="#7a2418" stroke-width="3" fill="none" stroke-linecap="round"/>',107)
++pers(160,'#a9683f','#1d1010','#e8622c','<path d="M-27 28Q-42-38 0-40Q42-38 27 28Q34-4 18-16Q-4-10-20-16Q-32 0-27 28Z" fill="PELO"/><path d="M-6 12Q3 25 13 12Z" fill="#fff"/>',112)
++pers(258,'#f5c9a4','#b9b2ad','#3a0a14','<path d="M-27-2Q-30-20-22-22L-20-6ZM27-2Q30-20 22-22L21-6Z" fill="PELO"/><path d="M-12 11Q3 4 17 11Q3 17-12 11Z" fill="PELO"/><path d="M-15-2a8 8 0 1 0 16 0a8 8 0 1 0-16 0M5-2a8 8 0 1 0 16 0a8 8 0 1 0-16 0" fill="none" stroke="#2b0d12" stroke-width="2.500"/>',104)
++pers(352,'#dc9c6c','#8a3a14','#d9a01c','<path d="M-27 4Q-36-32-6-38Q34-42 28 2Q24-14 12-22Q-10-12-27 4Z" fill="PELO"/><circle cx="-14" cy="-38" r="13" fill="PELO"/><path d="M-4 14h15" stroke="#7a2418" stroke-width="3" stroke-linecap="round"/>',110)
++'<g fill="none" stroke="#1c49b8" stroke-width="3.500" stroke-dasharray="8 7" stroke-linecap="round"><ellipse cx="508" cy="124" rx="24" ry="27"/><path d="M462 212V184Q464 158 508 156Q552 158 554 184V212"/></g>'
++'<path d="M0 206H600V228H0Z" fill="#c9ced3"/><path d="M0 206H600V211H0Z" fill="#fff"/><path d="M0 228H600V262H0Z" fill="#6d1526"/><path d="M0 228H600V234H0Z" fill="#3a0a14"/>'
++[62,160,258,352].map(cafe).join('')
++'<g transform="translate(508 200)"><path d="M-34 12L-28-10H30L34 12Z" fill="#fff8e6"/><path d="M-34 12H34V16H-34Z" fill="#a9afb5"/><text y="7" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="11" fill="#6d1526">Reservado</text></g>';
+$('esc').innerHTML=s}
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({n:$('nom').value,e:$('exc').value,f:fri}));
+const vuelve=d=>{if(d?.f)fri=d.f;if(d?.n)$('nom').value=d.n;if(d?.e)$('exc').value=d.e;pinta()};
+h?.ready?h.ready(vuelve):vuelve(h?.data);
+arranca();
+}
+</script></body></html>
