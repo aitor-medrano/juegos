@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>El misterio del calefactor</title>
+<meta name="description" content="Alguien se ha ido sin apagarlo. Registra el departamento y descubre quién.">
+<link rel="canonical" href="https://aitor-medrano.github.io/juegos/misterio-calefactor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juegos amigos">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://aitor-medrano.github.io/juegos/misterio-calefactor/">
+<meta property="og:title" content="El misterio del calefactor">
+<meta property="og:description" content="Alguien se ha ido sin apagarlo. Registra el departamento y descubre quién.">
+<meta property="og:image" content="https://aitor-medrano.github.io/juegos/tarjetas/misterio-calefactor.jpg?v=fc273909">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarjeta de El misterio del calefactor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Juego corto de detectives en español, de unos tres minutos. En un departamento de informática vacío hay un calefactor encendido: se registran los objetos de la sala, se descartan sospechosos comparando las pistas con sus costumbres y se acusa a quien lo dejó puesto mientras sube la factura de la luz. El culpable cambia en cada partida. Sala dibujada en rojos y naranjas de brasa. También: Cluedo de oficina, quién es quién, misterio, deducción.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fuentes/figtree-latin-ext-26.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fuentes/figtree-latin-27.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fuentes/figtree-latin-ext-26.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fuentes/figtree-latin-27.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fuentes/figtree-latin-ext-26.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fuentes/figtree-latin-27.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Passion One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fuentes/passion-one-latin-ext-8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Passion One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fuentes/passion-one-latin-9.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Passion One';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fuentes/passion-one-latin-ext-28.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Passion One';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fuentes/passion-one-latin-29.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{color-scheme:dark;--osc:#2b0d18;--vino:#571a27;--bra:#c93a1e;--lla:#ff7a2f;--cre:#ffeeda;--ink:#26090f;--frio:#8fdcf0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--osc);color:var(--cre);font:500 16px/1.45 Figtree,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,.eur{font-family:"Passion One",Impact,"Arial Black",sans-serif;font-weight:700;line-height:.95;margin:0}
+p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:800 16px/1.1 Figtree,"Trebuchet MS",sans-serif;color:inherit;border:0;cursor:pointer;touch-action:manipulation;min-height:44px;border-radius:10px}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--frio);outline-offset:3px}
+.pri{background:var(--cre);color:var(--ink);padding:0 26px;min-height:54px;font-size:19px;box-shadow:0 5px 0 #0006}
+.pri:active{transform:translateY(3px);box-shadow:0 2px 0 #0006}
+.sec{background:#0004;border:2px solid var(--cre);padding:0 18px}
+svg{display:block}#ini>svg,#fin .foto svg{overflow:visible}.tic span+span{white-space:nowrap}#fin{overflow:hidden}#fin .t{position:relative}
+
+#ini{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:radial-gradient(ellipse at 74% 88%,#ff9a3d 0,#e4532a 24%,#a82a22 50%,#571a27 100%);overflow:hidden}
+#ini .t{align-self:center;padding:32px 0 32px max(20px,6vw);position:relative;z-index:1}
+#ini h1{font-size:clamp(52px,8.6vw,118px);line-height:.84}
+#ini p{max-width:44ch;margin-top:16px;font-size:18px}
+#ini .pri{margin-top:26px;font-size:22px;min-height:60px;padding:0 38px}
+#ini>svg{width:100%;height:100%;min-height:0;align-self:end}
+
+header{display:flex;align-items:center;gap:8px 20px;padding:10px 20px;background:var(--ink)}
+header h1{font-size:clamp(23px,4vw,34px);flex:1}
+.cont{display:flex;align-items:center;gap:10px;background:#0b0405;border-radius:10px;padding:6px 12px;border:2px solid #5d2a2a}
+.cont span{font-size:14px;line-height:1.1}
+.eur{font-size:32px;color:var(--lla);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mesa{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;max-width:1360px;margin:auto;padding:18px 20px 30px;align-items:start}
+#sala{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+#sala>svg{width:100%;height:100%}
+#sala button{position:absolute;background:none;border-radius:12px;padding:0;display:grid;place-items:center}
+#sala i{width:34px;height:34px;border-radius:50%;background:var(--cre);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 2px 6px #0008;transition:transform .15s}
+#sala i svg{width:18px;height:18px}
+#sala .vis i{background:var(--ink);border-color:var(--cre);opacity:.75}
+@media(hover:hover){#sala button:hover{background:#fff2}#sala button:hover i{transform:scale(1.2)}}
+.brilla{animation:br 2.3s ease-in-out infinite alternate}@keyframes br{from{opacity:.72}}
+#nota{background:var(--cre);color:var(--ink);border-radius:14px;margin-top:14px;padding:15px 18px 16px;min-height:142px}
+#nota h2{font-size:26px;font-weight:400}
+#nota p{margin-top:5px;font-size:17px;line-height:1.38}
+#nota ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#nota li{background:var(--ink);color:var(--cre);border-radius:7px;padding:4px 9px;font-size:14px;font-weight:700}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:10px}
+.cab h2{font-size:30px;font-weight:400}
+#gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+#gente li{background:var(--vino);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.fic{background:none;border-radius:12px 12px 0 0;padding:9px 10px 7px;display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;text-align:left;font-weight:500;flex:1;align-items:start;align-content:start}
+.fic svg{width:78px;height:78px;border-radius:10px}
+.fic b{font-size:16px;font-weight:800;display:block;margin-bottom:3px}
+.fic span span{font-size:15px;line-height:1.35;display:block}
+.acu{background:#7d2430;border-radius:0;min-height:44px;width:100%}
+.fic:focus-visible,.acu:focus-visible{outline-offset:-4px}
+.no{opacity:.62}.no .fic svg{filter:grayscale(1);opacity:.45}.no b{text-decoration:line-through 3px}.no .acu{background:#421420}
+@media(hover:hover){.acu:hover{background:var(--bra)}.fic:hover{background:#fff1}}
+
+dialog{background:var(--cre);color:var(--ink);border:0;border-radius:18px;padding:24px;width:min(430px,calc(100% - 32px));box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#1a050ccc}
+dialog h2{font-size:34px;margin:14px 0 8px}
+dialog svg{width:130px;height:130px;border-radius:14px}
+.bot{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+dialog .pri{background:var(--bra);color:#fff}dialog .sec{border-color:var(--ink);background:none;min-height:54px}
+
+#fin{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:linear-gradient(#24566b,#143443);align-items:center}
+#fin.mal{background:radial-gradient(ellipse at 25% 90%,#ff9a3d 0,#d9482a 30%,#7d2027 80%)}
+#fin .foto{align-self:end;height:100%;display:flex;align-items:end}
+#fin .foto svg{width:100%;max-height:88vh}
+#fin .t{padding:34px max(20px,5vw) 34px 10px}
+#fin h1{font-size:clamp(44px,6.6vw,84px)}
+#fin .t>p{margin-top:14px;font-size:18px;max-width:52ch}
+.tic{background:#fff;color:#1d1d1d;margin-top:22px;max-width:430px;padding:16px 20px 20px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+.tic h2{font-size:25px;font-weight:400;margin-bottom:6px}
+.tic div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.tic div:last-of-type{border-top:2px dashed #777;margin-top:5px;padding-top:9px;font-weight:800;font-size:20px}
+.tic p{font-size:14px;margin:4px 0 6px}
+#voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:860px){.mesa{grid-template-columns:minmax(0,1fr);padding:12px 14px 28px;gap:18px}#sala{border-radius:12px}}
+@media(max-width:640px){
+header{padding:8px 14px}.cont span{display:none}.eur{font-size:27px}
+#gente{grid-template-columns:repeat(2,minmax(0,1fr))}.fic{grid-template-columns:minmax(0,1fr);gap:7px}.fic svg{width:100%;height:84px;background:#0002}
+#sala i{width:28px;height:28px}#sala i svg{width:14px;height:14px}
+#ini{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%;min-height:670px;background:radial-gradient(ellipse at 50% 94%,#ff9a3d 0,#e4532a 24%,#a82a22 48%,#571a27 100%)}
+#ini .t{padding:26px 20px 0}#ini h1{font-size:clamp(46px,14.5vw,84px)}#ini p{font-size:17px;margin-top:12px}#ini .pri{margin-top:18px}#ini>svg{height:100%}
+#fin{grid-template-columns:minmax(0,1fr);align-content:start}#fin .foto{height:auto}#fin .foto svg{height:34vh}#fin .t{padding:20px}#fin .t{order:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="ini">
+<div class="t"><h1>El misterio del calefactor</h1>
+<p>Entras en el departamento de informática. No hay nadie y el calefactor está a tope. No lo puedes apagar: es la prueba del delito.</p>
+<p>Registra la sala, compara las pistas con las costumbres de cada sospechoso y acusa. Cada registro lleva su tiempo, y la factura no para de subir.</p>
+<button class="pri" id="empezar" type="button">Investigar</button></div>
+<svg viewBox="0 0 640 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M-2000 610H3000V1400H-2000Z" fill="#7a1f1f" opacity=".55"/>
+<g fill="#3b0f1b" opacity=".82"><path d="M196 610Q176 400 236 330Q262 304 300 298L300 270Q262 250 266 196L240 190Q200 184 190 166Q220 150 266 146L280 84Q286 60 318 70Q340 78 362 68Q388 62 394 86L406 146Q452 150 480 168Q468 186 430 191L408 196Q414 250 376 272L376 298Q420 304 444 336Q500 410 482 610Z"/><path d="M446 350Q540 330 566 262L590 270Q576 380 470 424Z"/><path fill="none" stroke="#3b0f1b" stroke-width="15" d="M584 262V222"/><circle cx="584" cy="178" r="44" fill="#ff8a3a55" stroke="#3b0f1b" stroke-width="15"/></g>
+<ellipse cx="338" cy="668" rx="190" ry="18" fill="#3b0f1b" opacity=".6"/><g transform="translate(188 420) scale(1.5)" id="gran"></g></svg>
+</main>
+
+<main id="juego" hidden>
+<header><h1>El misterio del calefactor</h1><div class="cont"><span>Factura<br>de la luz</span><div class="eur" id="eur"></div></div></header>
+<div class="mesa">
+<section aria-label="Departamento de informática"><div id="sala"></div>
+<div id="nota" aria-live="polite"></div></section>
+<section><div class="cab"><h2>Sospechosos</h2><p>Toca una ficha para descartarla. El pelo y las gafas también cuentan.</p></div><ul id="gente"></ul></section>
+</div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+</main>
+<main id="fin" hidden></main>
+<p id="voz" role="status"></p>
+
+<script>
+{
+const $=i=>document.getElementById(i),K='#26090f';
+/* ============ LO QUE SE PUEDE CAMBIAR ============
+ Sospechosos. n nombre · bebe: café|té|cola · mano: izquierda|derecha · so: Linux|Windows|Mac
+ turno: mañana|tarde · pica: mandarinas|galletas|pipas · gafas: true|false · pelo: oscuro|rubio|canoso
+ no: qué responde si le acusas y no fue · si: confesión si fue. Dibujo: piel, ropa, f fondo, h peinado (ver PELO), x extra
+ Al cambiar costumbres, procura que cada valor lo compartan al menos dos personas. */
+const GENTE=[
+{n:'Julio Sonrisas',bebe:'café',mano:'derecha',so:'Mac',turno:'mañana',pica:'galletas',gafas:false,pelo:'rubio',piel:'#f0c09a',ropa:'#2f8f83',f:'#f0b43c',h:'tupe',x:'sonrisa',
+ no:'¿Yo? ¡Qué va! Pero no pasa nada, ¿eh? Me alegro mucho de verte.',si:'Sí, he sido yo. Es que con calorcito se sonríe mejor.'},
+{n:'Raúl el morenito',bebe:'cola',mano:'derecha',so:'Linux',turno:'tarde',pica:'pipas',gafas:false,pelo:'oscuro',piel:'#eab791',ropa:'#e0b52f',f:'#6fb7cf',h:'corto',x:'cascos',
+ no:'Llevaba los cascos puestos. Ni he oído el calefactor ni te estoy oyendo a ti.',si:'Lo dejé corriendo en segundo plano y se me olvidó matar el proceso.'},
+{n:'Aitor el archienemigo',bebe:'té',mano:'izquierda',so:'Linux',turno:'tarde',pica:'galletas',gafas:true,pelo:'oscuro',piel:'#efc4a0',ropa:'#2c2c38',f:'#d9584a',h:'rizo',x:'perilla',
+ no:'Mis planes malvados son mucho mejores que un calefactor. Me ofendes.',si:'¡Era la fase uno de mi plan! La fase dos era apagarlo, y ahí me he liado.'},
+{n:'Jose el jefazo',bebe:'café',mano:'izquierda',so:'Windows',turno:'mañana',pica:'mandarinas',gafas:true,pelo:'canoso',piel:'#ecb996',ropa:'#40609c',f:'#e98a6b',h:'corto',x:'corbata',
+ no:'Yo no enciendo calefactores. Yo los delego.',si:'Lo encendí yo y delegué apagarlo. Lo que no recuerdo es en quién.'},
+{n:'Perex el tazitas',bebe:'té',mano:'derecha',so:'Windows',turno:'tarde',pica:'mandarinas',gafas:true,pelo:'rubio',piel:'#f3cba9',ropa:'#7a3b2e',f:'#58a08a',h:'flequillo',x:'taza',
+ no:'Yo solo he pasado a dejar una taza. Bueno, cuatro.',si:'Lo puse para que no se me enfriara la taza. La que no sé dónde he dejado.'},
+{n:'Salva el Bueno',bebe:'cola',mano:'izquierda',so:'Mac',turno:'mañana',pica:'pipas',gafas:false,pelo:'canoso',piel:'#e6ab86',ropa:'#e8e2f2',f:'#8d6bb0',h:'calva',x:'halo',
+ no:'Yo jamás haría algo así. Eso es más del otro Salva.',si:'Lo dejé encendido por si alguien llegaba con frío. Lo hice por vosotros.'},
+];
+/* Objetos de la sala. c: costumbre que delata · si: [texto de la pista, resumen] por valor · nada: cuando no hay pista
+ z: zona pulsable en el dibujo de 800×600 [x,y,ancho,alto] */
+const COSAS=[
+{n:'Pizarra',z:[36,46,232,150],c:'turno',si:{mañana:['En una esquina pone: «Me voy ya, que se me hace la hora de comer. Dejo esto calentito para los de la tarde».','Se fue antes de comer'],tarde:['En una esquina pone: «Soy el último turno. Ya cierro yo todo». Todo, todo, no.','Cerró la última hora']},nada:'Solo pone «NO BORRAR». La fecha es de 2017 y nadie sabe qué era.'},
+{n:'Ordenador',z:[62,212,158,122],c:'so',si:{Linux:['La sesión sigue abierta: una terminal negra con letras verdes y un pingüino de fondo.','Pingüino en pantalla'],Windows:['La pantalla está azul. Dice que ha habido un problema y pone una carita triste.','Pantalla azul'],Mac:['Hay un cargador blanco carísimo y una manzanita pegada en el monitor, que no es de esa marca.','Pegatina de manzana']},nada:'Pide contraseña. Está en un pósit pegado al monitor, pero dentro solo hay un buscaminas.'},
+{n:'Taza',z:[236,262,84,72],c:'bebe',si:{café:['Tiene un cerco negro y dos centímetros de café solo, todavía tibio.','Café tibio'],té:['Dentro flota una bolsita y del borde cuelga la etiqueta: «Té rojo, respira hondo».','Bolsita de té'],cola:['No es una taza, es una lata de cola que alguien ha metido dentro para disimular.','Lata de cola']},nada:'Está vacía y limpia. En este departamento, eso ya es sospechoso, pero no lleva a nadie.'},
+{n:'Cajón',z:[250,352,136,84],c:'gafas',si:{true:['Hay una gamuza y un espray para limpiar cristales de gafas, usados hoy.','Gamuza de gafas'],false:['Hay una nota de hoy con letra diminuta: «Escrito sin gafas, que vista tengo de sobra».','Presume de vista']},nada:'Cables. Cables enredados con otros cables. Al fondo, un disquete.'},
+{n:'Impresora',z:[468,232,148,112],nada:'Atasco en la bandeja 2. No hay bandeja 2.'},
+{n:'Perchero',z:[652,84,130,286],c:'pelo',si:{oscuro:['En la bufanda olvidada hay enganchado un pelo negro.','Pelo negro'],rubio:['En la bufanda olvidada hay enganchado un pelo rubio.','Pelo rubio'],canoso:['En la bufanda olvidada hay enganchado un pelo blanco. O es de la edad o de las evaluaciones.','Pelo blanco']},nada:'La bufanda lleva ahí desde el curso pasado. Tiene hasta nombre: Paqui.'},
+{n:'Calefactor',z:[398,408,166,168],c:'mano',si:{izquierda:['El mando tiene tinta de rotulador, de la que se queda en el canto de la mano izquierda al escribir.','Mano izquierda manchada'],derecha:['En el mando hay una huella de tiza de un pulgar derecho, clarísima.','Pulgar derecho']},nada:'Está al máximo y quema. Han borrado las huellas con una toallita, qué frialdad.'},
+{n:'Papelera',z:[652,430,112,136],c:'pica',si:{mandarinas:['Está llena de pieles de mandarina. Huele a delito y a vitamina C.','Pieles de mandarina'],galletas:['Hay un paquete de galletas vacío y migas hasta en la bolsa.','Migas de galleta'],pipas:['Hay cáscaras de pipas para llenar un estadio.','Cáscaras de pipas']},nada:'Tres exámenes en blanco y un manual de cómo ahorrar energía, sin abrir.'},
+{n:'Planta',z:[24,410,130,166],nada:'Es de plástico. Alguien la riega.'},
+];
+const PRE={ini:2,mira:.35,fallo:5,seg:.01}; // euros: al empezar, por registro, por acusar mal y por segundo
+const CON_PISTA=4; // cuántos objetos guardan pista en cada partida
+/* ================================================= */
+
+// --- dibujo de la sala ---
+const calef=on=>`<path d="M26 146h22l-6 14H18ZM152 146h22l8 14h-24Z" fill="#1c0a10"/><rect x="8" y="12" width="184" height="138" rx="20" fill="${on?'#f4e3cf':'#cfd8da'}"/><path d="M168 12h4a20 20 0 0 1 20 20v98a20 20 0 0 1-20 20h-4Z" fill="#0002"/><rect x="22" y="26" width="128" height="110" rx="10" fill="${on?'#5c1410':'#26343a'}"/>${[46,70,94,118].map(y=>on?`<path d="M30 ${y}H142" stroke="#ff5a1f" stroke-width="13" stroke-linecap="round" class="brilla"/><path d="M32 ${y}H140" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>`:`<path d="M30 ${y}H142" stroke="#62747a" stroke-width="9" stroke-linecap="round"/>`).join('')}<path d="M54 26V136M86 26V136M118 26V136" stroke="${on?'#f4e3cf':'#cfd8da'}" stroke-width="3"/><circle cx="171" cy="52" r="13" fill="#3a2226"/><path d="M171 52${on?'L179 44':'V41'}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="171" cy="88" r="6" fill="${on?'#ff3b1f':'#56656a'}"/><path d="M70 12V4H130V12" fill="none" stroke="#1c0a10" stroke-width="7" stroke-linejoin="round"/>`;
+$('gran').innerHTML=calef(1);
+const SALA=`<svg viewBox="0 0 800 600" aria-hidden="true"><defs><radialGradient id="g1" gradientUnits="userSpaceOnUse" cx="480" cy="480" r="560"><stop offset="0" stop-color="#ff8f3c"/><stop offset=".3" stop-color="#d94e2b"/><stop offset=".65" stop-color="#8f2829"/><stop offset="1" stop-color="#4d1626"/></radialGradient><radialGradient id="g2" gradientUnits="userSpaceOnUse" cx="480" cy="545" r="420" gradientTransform="matrix(1 0 0 .4 0 327)"><stop offset="0" stop-color="#ffc065"/><stop offset=".4" stop-color="#c9502c"/><stop offset="1" stop-color="#5a1b26"/></radialGradient></defs>
+<path fill="url(#g1)" d="M0 0H800V450H0Z"/><path d="M0 214H800V222H0Z" fill="#fff" opacity=".12"/><path fill="url(#g2)" d="M0 450H800V600H0Z"/><path fill="#3a0f1b" d="M0 442H800V454H0Z"/>
+<g stroke="#3a0f1b" stroke-width="2" opacity=".35"><path d="M0 505H800M110 454L20 600M260 454L210 600M400 454V600M560 454L610 600M700 454L790 600"/></g>
+<g><path d="M332 40H604V196H332Z" fill="#3a0f1b"/><path d="M342 50H594V186H342Z" fill="#23304f"/><path d="M342 130Q380 108 420 126T500 118T594 128V186H342Z" fill="#151d38"/><path d="M400 118h34v68h-34zM520 104h44v82h-44z" fill="#0e1429"/><path d="M408 128h7v8h-7zM421 146h7v8h-7zM530 116h8v9h-8zM546 134h8v9h-8zM530 152h8v9h-8z" fill="#ffd27a"/><circle cx="380" cy="78" r="13" fill="#f6e6c4"/><path d="M468 50V186" stroke="#3a0f1b" stroke-width="9"/><path d="M342 50H594V66H342Z" fill="#e8c9a4"/><path d="M342 60H594" stroke="#b98c68" stroke-width="3"/></g>
+<g><path d="M44 62H266V194H44Z" fill="#3a0f1b"/><path d="M38 54H260V186H38Z" fill="#f4ddc6"/><path d="M38 54H260V186H38Z" fill="none" stroke="#a8745a" stroke-width="7"/><g fill="none" stroke-width="4" stroke-linecap="round"><path stroke="#2c5aa0" d="M60 82H128M60 98H112"/><path stroke="#c93a1e" d="M152 78h40v26h-40zM206 92h32M192 92h14"/><path stroke="#2b7a4b" d="M62 130Q80 112 98 130T134 128"/></g><path d="M168 122H240V170H168Z" fill="#ffd65c"/><path d="M178 136H228M178 148H218M178 158H224" stroke="#26090f" stroke-width="3"/><path d="M70 186H170V194H70Z" fill="#a8745a"/></g>
+<g><path d="M24 334H404V352H24Z" fill="#8a4a30"/><path d="M24 346H404V352H24Z" fill="#4a1d1c"/><path d="M36 352H60V500H36Z" fill="#4a1d1c"/><path d="M236 352H396V500H236Z" fill="#6d3427"/><path d="M382 352H396V500H382Z" fill="#a85633"/><path d="M250 362H374V432H250ZM250 440H374V492H250Z" fill="#84432e" stroke="#3a0f1b" stroke-width="3"/><path d="M296 392H328M296 464H328" stroke="#f0c9a0" stroke-width="7" stroke-linecap="round"/>
+<path d="M120 322H170V336H106Q108 324 120 322ZM134 300H156V326H134Z" fill="#26090f"/><rect x="66" y="216" width="150" height="94" rx="7" fill="#26090f"/><path d="M75 225H207V300H75Z" fill="#8fdcf0"/><path d="M75 225H150L98 300H75Z" fill="#c4f0fa"/><path d="M160 244H196M160 256H188M160 268H194" stroke="#245b74" stroke-width="4"/><path d="M196 216H209a7 7 0 0 1 7 7V303a7 7 0 0 1-7 7Z" fill="#ff8f3c" opacity=".35"/>
+<ellipse cx="276" cy="334" rx="36" ry="5" fill="#4a1d1c"/><path d="M252 284H296V322Q296 334 284 334H264Q252 334 252 322Z" fill="#fff0dc"/><path d="M286 284H296V322Q296 334 284 334H278Q286 330 286 320Z" fill="#ffab66"/><path d="M296 294Q316 292 314 308Q312 322 296 320" fill="none" stroke="#fff0dc" stroke-width="7"/><path d="M264 276Q258 266 266 258T266 240M282 276Q276 266 284 258T284 240" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M340 322H392V334H340ZM346 310H386V322H346Z" fill="#c93a1e"/><path d="M346 310H386V322H346Z" fill="#e7b04a"/></g>
+<g><path d="M464 346H622V462H464Z" fill="#5e2a26"/><path d="M464 346H622V356H464Z" fill="#8a4a30"/><path d="M543 356V462" stroke="#3a0f1b" stroke-width="3"/><path d="M530 396V416M556 396V416" stroke="#f0c9a0" stroke-width="5" stroke-linecap="round"/><path d="M496 238H588V272H496Z" fill="#fff"/><path d="M508 250H570M508 260H556" stroke="#b9a08f" stroke-width="3"/><rect x="474" y="266" width="138" height="80" rx="10" fill="#d8c2b4"/><path d="M474 318H612V336a10 10 0 0 1-10 10H484a10 10 0 0 1-10-10Z" fill="#a98374"/><path d="M494 326H592V336H494Z" fill="#26090f"/><circle cx="592" cy="284" r="6" fill="#ff3b1f"/><path d="M490 280H540V298H490Z" fill="#26090f"/></g>
+<ellipse cx="716" cy="470" rx="54" ry="9" fill="#3a0f1b" opacity=".6"/><g><path d="M712 92H722V470H712Z" fill="#3a0f1b"/><path d="M682 470L717 446L752 470" fill="none" stroke="#3a0f1b" stroke-width="9" stroke-linecap="round"/><path d="M676 116Q690 142 717 130Q744 142 758 116" fill="none" stroke="#3a0f1b" stroke-width="9" stroke-linecap="round"/><path d="M684 134Q654 152 660 340Q690 356 714 342L712 150Q704 134 684 134Z" fill="#2f6f74"/><path d="M684 134Q654 152 660 340L676 346Q668 200 684 134Z" fill="#e8703a" opacity=".55"/><path d="M684 200V320" stroke="#184348" stroke-width="3"/><path d="M738 128Q760 134 756 170L764 300H738L734 176Q722 146 738 128Z" fill="#f0b43c"/><path d="M737 200L758 198M738 226L760 224M739 252L761 250M739 278L763 276" stroke="#c93a1e" stroke-width="9"/><path d="M740 300V314M748 300V314M756 300V314M763 299V313" stroke="#f0b43c" stroke-width="4"/></g>
+<ellipse cx="708" cy="560" rx="58" ry="10" fill="#3a0f1b" opacity=".6"/><g><path d="M664 456L678 440L696 452L712 434L730 450L750 442L756 460Z" fill="#fff0dc"/><path d="M658 456H760L746 560H672Z" fill="#5b6470"/><path d="M658 456H676L686 560H672Z" fill="#ff9a55"/><path d="M694 470L698 548M724 470L720 548" stroke="#363d48" stroke-width="5"/><path d="M654 450H764V464H654Z" fill="#363d48"/></g>
+<ellipse cx="90" cy="572" rx="58" ry="10" fill="#3a0f1b" opacity=".6"/><g><g fill="#2c6b46"><path d="M88 512Q30 500 26 436Q80 446 92 506Z"/><path d="M90 510Q60 440 92 404Q124 444 96 510Z"/></g><path d="M94 510Q104 446 156 434Q156 494 96 516Z" fill="#6f9a4a"/><path d="M88 508Q60 480 42 452M92 500V424M98 508Q120 478 144 448" stroke="#173f2a" stroke-width="3" fill="none"/><path d="M52 508H132L122 572H62Z" fill="#a8442c"/><path d="M116 508H132L122 572H108Z" fill="#ff8f4a"/><path d="M48 502H136V518H48Z" fill="#c25a38"/></g>
+<ellipse cx="480" cy="568" rx="96" ry="13" fill="#3a0f1b" opacity=".65"/><g transform="translate(398 424) scale(.84)">${calef(1)}</g><path d="M548 548Q600 560 612 520T640 470V440" fill="none" stroke="#1c0a10" stroke-width="5"/></svg>`;
+const LUPA='<svg viewBox="0 0 24 24" fill="none" stroke="#26090f" stroke-width="4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500L22 22"/></svg>',
+VISTO='<svg viewBox="0 0 24 24" fill="none" stroke="#ffeeda" stroke-width="4" stroke-linecap="round"><path d="M4 13L10 19L21 5"/></svg>';
+
+// --- retratos, 100×100 ---
+const TINTE={oscuro:'#2b1a1d',rubio:'#efc04f',canoso:'#e6e4e6'};
+// peinado: [detrás de la cara, delante]
+const PELO={
+rizo:c=>['',[[28,38],[32,24],[44,15],[57,14],[69,22],[73,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}"/>`).join('')],
+calva:c=>['',`<path d="M27 50Q22 36 30 30Q32 42 32 54ZM73 50Q78 36 70 30Q68 42 68 54Z" fill="${c}"/>`],
+melena:c=>[`<path d="M26 40Q24 10 50 10Q76 10 74 40Q76 66 84 80H16Q24 66 26 40Z" fill="${c}"/>`,`<path d="M29 44Q26 16 50 16Q74 16 71 44Q66 28 54 24Q44 36 29 44Z" fill="${c}"/>`],
+corto:c=>['',`<path d="M28 46Q24 14 50 14Q76 14 72 46L68 32Q50 26 32 32Z" fill="${c}"/>`],
+mono:c=>[`<circle cx="50" cy="11" r="11" fill="${c}"/>`,`<path d="M28 46Q24 16 50 16Q76 16 72 46Q68 28 50 26Q32 28 28 46Z" fill="${c}"/>`],
+tupe:c=>['',`<path d="M29 46Q22 20 36 14Q56 2 78 16Q70 18 74 30Q74 38 71 46L68 32Q46 34 33 28Z" fill="${c}"/>`],
+flequillo:c=>[`<path d="M25 40Q22 11 50 11Q78 11 75 40V66H25Z" fill="${c}"/>`,`<path d="M28 42Q26 15 50 15Q74 15 72 42Q50 34 28 42Z" fill="${c}"/>`]};
+const EXTRA={sonrisa:'<path d="M37 60Q50 65 63 60Q61 73 50 73Q39 73 37 60Z" fill="#fff" stroke="#26090f" stroke-width="2.500" stroke-linejoin="round"/>',halo:'<ellipse cx="50" cy="10" rx="21" ry="5" fill="none" stroke="#ffe27a" stroke-width="4"/>',taza:'<path d="M66 78H88V94Q88 99 83 99H71Q66 99 66 94Z" fill="#fff0dc"/><path d="M88 82Q96 81 95 88Q94 94 88 93" fill="none" stroke="#fff0dc" stroke-width="4"/><path d="M73 74Q70 69 74 65M81 74Q78 69 82 65" fill="none" stroke="#fff" stroke-width="2.500"/>',cable:'<path d="M34 76Q50 96 66 76" fill="none" stroke="#f3d23b" stroke-width="5"/>',bigote:'<path d="M50 57Q38 54 35 64Q44 67 50 61Q56 67 65 64Q62 54 50 57Z" fill="#e6e4e6"/>',cascos:'<path d="M24 46Q22 6 50 6Q78 6 76 46" fill="none" stroke="#c93a1e" stroke-width="5"/><rect x="19" y="40" width="11" height="19" rx="5" fill="#c93a1e"/><rect x="70" y="40" width="11" height="19" rx="5" fill="#c93a1e"/>',barba:'<path d="M29 48Q34 58 50 56Q66 58 71 48Q72 76 50 78Q28 76 29 48Z" fill="#2b1a1d"/><path d="M43 64Q50 68 57 64" stroke="#e8a890" stroke-width="3" fill="none"/>',corbata:'<path d="M46 80H54L52 86L56 100H44L48 86Z" fill="#f3d23b"/>',pendientes:'<circle cx="28" cy="60" r="5" fill="#f3d23b"/><circle cx="72" cy="60" r="5" fill="#f3d23b"/>',perilla:'<path d="M43 69H57L50 79Z" fill="#2b1a1d"/>'};
+const cara=(s,modo='')=>{const[a,b]=PELO[s.h](TINTE[s.pelo]);return `${a}<path d="M8 104Q10 80 38 76H62Q90 80 92 104Z" fill="${s.ropa}"/><path d="M62 76Q90 80 92 104H70Z" fill="#0002"/><path d="M42 64H58V78Q50 86 42 78Z" fill="${s.piel}"/><path d="M42 72Q50 78 58 70V74Q50 82 42 78Z" fill="#0003"/><ellipse cx="28" cy="48" rx="5" ry="7" fill="${s.piel}"/><ellipse cx="72" cy="48" rx="5" ry="7" fill="${s.piel}"/><path d="M28 40Q28 20 50 20Q72 20 72 40V50Q72 74 50 75Q28 74 28 50Z" fill="${s.piel}"/><path d="M64 26Q72 32 72 40V50Q72 74 50 75Q66 66 64 26Z" fill="#0001"/>${s.x==='barba'?EXTRA.barba:s.x==='sonrisa'?'':modo==='mal'?`<path d="M42 68Q50 62 58 68" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M42 66Q50 ${modo?74:70} 58 66" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`}<path d="M50 48Q55 57 49 57" stroke="#0005" stroke-width="2.500" fill="none"/><ellipse cx="41" cy="46" rx="6" ry="5" fill="#fff"/><ellipse cx="59" cy="46" rx="6" ry="5" fill="#fff"/><circle cx="42.500" cy="46.500" r="3" fill="${K}"/><circle cx="60.500" cy="46.500" r="3" fill="${K}"/>${b}<path d="${modo==='mal'?'M34 40L46 35M66 40L54 35':'M34 38L46 38M54 37L66 35'}" stroke="${s.pelo==='oscuro'?'#2b1a1d':'#8c6a45'}" stroke-width="3.500" stroke-linecap="round"/>${s.gafas?`<g fill="#fff3" stroke="${K}" stroke-width="3"><circle cx="40" cy="47" r="10"/><circle cx="60" cy="47" r="10"/></g>`:''}${s.x&&s.x!=='barba'&&!(modo&&s.x==='taza')?EXTRA[s.x]:''}`},
+retrato=(s,m)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="${s.f}" d="M0 0H100V100H0Z"/>${cara(s,m)}</svg>`,
+costumbres=s=>`Bebe ${s.bebe} y pica ${s.pica}. Escribe con la ${s.mano}. Usa ${s.so}. Va de ${s.turno}.`,
+veo=s=>`Pelo ${s.pelo}, ${s.gafas?'con':'sin'} gafas.`;
+
+// --- partida ---
+let E=null,ant=-1;const mira=new Set(['ini','juego','fin']);
+const ver=q=>{mira.forEach(i=>$(i).hidden=i!==q);scrollTo(0,0)},eu=v=>v.toFixed(2).replace('.',',')+' €',
+baraja=a=>{for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+encaja=(k,cs)=>GENTE.filter(s=>cs.every(i=>s[COSAS[i].c]===GENTE[k][COSAS[i].c]));
+const reparte=k=>{const ids=COSAS.map((c,i)=>i).filter(i=>COSAS[i].c);let p,n=0;do p=baraja([...ids]).slice(0,CON_PISTA);while(encaja(k,p).length>1&&++n<200);return n<200?p:ids};
+const nueva=()=>{let k;do k=Math.random()*GENTE.length|0;while(k===ant&&GENTE.length>1);ant=k;
+ E={k,p:reparte(k),ord:baraja(GENTE.map((s,i)=>i)),vis:[],des:[],mal:[],seg:0,ult:-1,fin:0};pinta()};
+const total=()=>PRE.ini+E.vis.length*PRE.mira+E.mal.length*PRE.fallo+E.seg*PRE.seg;
+const pista=i=>E.p.includes(i)?COSAS[i].si[GENTE[E.k][COSAS[i].c]]:null;
+const nota=()=>{const i=E.ult,p=i<0?0:pista(i),r=E.vis.filter(pista).map(j=>pista(j)[1]);
+ $('nota').innerHTML=(E.aviso?`<h2>${E.aviso[0]}</h2><p>${E.aviso[1]}</p>`:i<0?'<h2>Aquí no hay nadie</h2><p>Solo se oye el zumbido del calefactor. Toca una lupa para registrar algo. No todo guarda una pista.</p>':`<h2>${COSAS[i].n}</h2><p>${p?p[0]:COSAS[i].nada}</p>`)+(r.length?`<ul aria-label="Pistas encontradas">${r.map(t=>`<li>${t}</li>`).join('')}</ul>`:'')};
+const marca=(li,j)=>{const no=E.des.includes(j);li.classList.toggle('no',no);li.firstElementChild.setAttribute('aria-pressed',no)};
+const pinta=()=>{if(E.fin)return final();ver('juego');$('eur').textContent=eu(total());
+ $('sala').innerHTML=SALA+COSAS.map((c,i)=>{const[x,y,w,h]=c.z,v=E.vis.includes(i);return `<button type="button" data-i="${i}" class="${v?'vis':''}" aria-label="${v?'Releer':'Registrar'}: ${c.n}" title="${c.n}" style="left:${x/8}%;top:${y/6}%;width:${w/8}%;height:${h/6}%"><i>${v?VISTO:LUPA}</i></button>`}).join('');
+ $('gente').innerHTML=E.ord.map(j=>{const s=GENTE[j],m=E.mal.includes(j);return `<li data-j="${j}"><button type="button" class="fic" aria-label="Descartar a ${s.n}. ${costumbres(s)} ${veo(s)}">${retrato(s)}<span><b>${s.n}</b><span>${s.bebe[0].toUpperCase()+s.bebe.slice(1)} y ${s.pica}<br>Mano ${s.mano}<br>${s.so}, de ${s.turno}</span></span></button><button type="button" class="acu" ${m?'disabled':''} aria-label="Acusar a ${s.n}">${m?'Tenía coartada':'Acusar'}</button></li>`}).join('');
+ [...$('gente').children].forEach(li=>marca(li,+li.dataset.j));nota()};
+$('sala').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;E.ult=i;E.aviso=null;
+ if(!E.vis.includes(i)){E.vis.push(i);b.className='vis';b.firstElementChild.innerHTML=VISTO;b.setAttribute('aria-label','Releer: '+COSAS[i].n);$('eur').textContent=eu(total())}nota()};
+$('gente').onclick=e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li'),j=+li.dataset.j;
+ if(b.className==='fic'){E.des=E.des.includes(j)?E.des.filter(x=>x!==j):[...E.des,j];marca(li,j);return}
+ const s=GENTE[j];$('dlg').innerHTML=`${retrato(s)}<h2 id="dt">¿Acusas a ${s.n}?</h2><p>${E.mal.length?'Es tu última oportunidad. Si fallas, la factura la pagas tú.':`Si fallas, se te suman ${PRE.fallo} € por las molestias y te queda otro intento.`}</p><div class="bot"><button type="button" class="pri" id="si">Acusar</button><button type="button" class="sec" id="no">Seguir buscando</button></div>`;
+ $('dlg').showModal();$('no').onclick=()=>$('dlg').close();$('si').onclick=()=>{$('dlg').close();acusa(j)}};
+const acusa=j=>{if(j===E.k){E.fin=1;return final()}E.mal.push(j);if(!E.des.includes(j))E.des.push(j);
+ if(E.mal.length>1){E.fin=2;return final()}E.aviso=[GENTE[j].n+' tenía coartada',`«${GENTE[j].no}» Te queda un intento.`];pinta();$('nota').scrollIntoView({block:'center'})};
+const rango=()=>E.mal.length?'Inspector de segunda (oportunidad)':E.vis.length<4?'Sherlock del termostato':E.vis.length<7?'Detective con chaquetita':'Registrador de la propiedad';
+const final=()=>{const g=E.fin===1,s=GENTE[E.k],t=total(),r=g?rango():'Pagador oficial';let rec=null;
+ try{rec=+localStorage.getItem('calefactor-record')||null;if(g&&!E.gua&&(!rec||t<rec))localStorage.setItem('calefactor-record',t.toFixed(2))}catch(e){}E.gua=1;
+ const ln=[['El rato que llevaba puesto',PRE.ini],[`Registrar ${E.vis.length} ${E.vis.length===1?'cosa':'cosas'}`,E.vis.length*PRE.mira],['Pararte a pensar',E.seg*PRE.seg]];if(E.mal.length)ln.push([E.mal.length>1?'Dos acusaciones falsas':'Una acusación falsa',E.mal.length*PRE.fallo]);
+ $('fin').className=g?'':'mal';
+ $('fin').innerHTML=`<div class="foto"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M-2000 372H3000V1400H-2000Z" fill="#0003"/><g transform="translate(${g?20:60} ${g?22:22}) scale(3.500)">${cara(s,g?'mal':'ríe')}</g><ellipse cx="${g?290:290}" cy="410" rx="112" ry="10" fill="#0005"/><g transform="translate(190 248)">${calef(!g)}</g></svg></div>
+<div class="t"><h1>${g?`Ha sido ${s.n}`:'La factura la pagas tú'}</h1><p>${g?`«${s.si}»`:`Has acusado a dos inocentes. Mientras, ${s.n} se iba tan tranquilamente y el calefactor sigue encendido.`}</p>
+<div class="tic"><h2>${r}</h2>${ln.map(([a,b])=>`<div><span>${a}</span><span>${eu(b)}</span></div>`).join('')}<div><span>Total${g?', a nombre de '+s.n:', a tu nombre'}</span><span>${eu(t)}</span></div>${g?`<p>${rec&&rec<=t?'Tu factura más baja sigue siendo '+eu(rec)+'.':'Es tu factura más baja hasta ahora.'}</p>`:''}</div>
+<div class="bot"><button type="button" class="pri" id="otra">Otro caso</button><button type="button" class="sec" id="cop">Copiar resultado</button></div></div>`;
+ ver('fin');$('voz').textContent=g?`Caso resuelto: ha sido ${s.n}`:'Caso perdido';$('otra').onclick=nueva;
+ $('cop').onclick=async()=>{const x=g?`El misterio del calefactor: he pillado a ${s.n} con ${E.vis.length} ${E.vis.length===1?'registro':'registros'} y una factura de ${eu(t)}. Rango: ${r}.`:`El misterio del calefactor: no he pillado a nadie y me toca pagar ${eu(t)}.`;
+  try{await navigator.clipboard.writeText(x);$('cop').textContent='Copiado'}catch(e){$('cop').textContent='No se ha podido copiar'}}};
+setInterval(()=>{if(E&&!E.fin&&!document.hidden&&!$('dlg').open&&!$('juego').hidden){E.seg++;$('eur').textContent=eu(total())}},1000);
+$('empezar').onclick=nueva;
+const H=window.claude?.hot;H?.snapshot?.(()=>({E,ant}));
+const vuelve=d=>{if(d?.E&&d.E.k<GENTE.length){E=d.E;ant=d.ant;pinta()}};
+H?.ready?H.ready(vuelve):vuelve(H?.data);
+}
+</script></body></html>
