@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Salva æl malo</title>
-<meta name="claude:search" content="Juego de humor satírico en español: salen parejas de malos colgados de una cuerda sobre una piscina con patitos de goma y hay que elegir a cuál de los dos salvar. El otro cae al agua y sale un rival nuevo. Cada partida usa cinco caricaturas al azar de dieciséis, entre políticos, famosos y compañeros de trabajo, hasta ver con quién te quedas. Dibujos de cómic en rosa, mostaza y azul petróleo. También: qué prefieres, duelo, torneo.">
+<meta name="description" content="Hay dos malos en la cuerda. Salvas a uno y el otro cae al agua.">
+<link rel="canonical" href="https://aitor-medrano.github.io/juegos/salva-ael-malo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juegos amigos">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://aitor-medrano.github.io/juegos/salva-ael-malo/">
+<meta property="og:title" content="Salva æl malo">
+<meta property="og:description" content="Hay dos malos en la cuerda. Salvas a uno y el otro cae al agua.">
+<meta property="og:image" content="https://aitor-medrano.github.io/juegos/tarjetas/salva-ael-malo.jpg?v=578ca2dc">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarjeta de Salva æl malo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Juego de humor satírico en español: salen parejas de malos colgados de una cuerda sobre una piscina con patitos de goma y hay que elegir a cuál de los dos salvar. El otro cae al agua y sale un rival nuevo. Empieza con una portada que explica las reglas. Cada partida usa seis caricaturas al azar de dieciséis, entre políticos, famosos y compañeros de trabajo, hasta ver con quién te quedas. Dibujos de cómic en rosa, mostaza y azul petróleo. También: qué prefieres, duelo, torneo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face {
@@ -118,6 +132,21 @@ header :focus-visible,#fin :focus-visible{outline-color:var(--roj);outline-offse
 .gota{position:absolute;z-index:3;bottom:var(--w);left:50%;width:15px;height:21px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#c9f0f2;border:3px solid var(--ink);opacity:0}
 .cae .gota{animation:sal .75s .62s ease-out}
 @keyframes sal{0%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+#ini{min-height:100%;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#6b3b2a 0 24px,var(--ink) 24px 29px,transparent 29px),linear-gradient(90deg,var(--ros) 50%,var(--mos) 50%);overflow:hidden}
+.cartel{position:relative;margin-top:clamp(74px,14vh,130px);background:var(--pap);border:5px solid var(--ink);border-radius:20px;padding:14px clamp(18px,4vw,44px) 20px;box-shadow:0 8px 0 var(--ink);transform-origin:50% -120px;animation:col 3.4s ease-in-out infinite alternate}
+.cartel::before,.cartel::after{content:"";position:absolute;bottom:100%;left:14%;width:11px;height:300px;background:#ecd09a;border:3px solid var(--ink);border-width:0 3px}
+.cartel::after{left:auto;right:14%}
+.cartel h1{font-size:clamp(43px,11.5vw,104px);white-space:nowrap}
+.exp{margin:34px 16px 0;max-width:500px;background:var(--pap);border:4px solid var(--ink);border-radius:18px;padding:18px 20px 22px;text-align:center;font-size:18px;position:relative;z-index:1}
+.exp p+p{margin-top:9px}.exp .bot{justify-content:center}
+#empezar{font-size:22px;min-height:58px;padding:0 38px}
+#ini :focus-visible{outline-color:var(--roj);outline-offset:3px}
+.olas{position:relative;width:100%;margin-top:auto;padding-top:150px;height:206px;flex:none}
+.olas::after{content:"";position:absolute;inset:auto 0 0;height:57px;background:linear-gradient(var(--agua),var(--hondo))}
+.olas>svg{position:absolute;left:0;bottom:56px;width:100%;height:34px}
+#asoman svg{position:absolute;bottom:62px;height:140px;width:150px}
+#asoman svg:nth-child(1){left:max(4px,calc(50% - 420px))}#asoman svg:nth-child(2){right:max(4px,calc(50% - 420px))}
+@media(min-width:1000px){#asoman svg{height:240px;width:240px}#asoman svg:nth-child(1){left:calc(50% - 495px)}#asoman svg:nth-child(2){right:calc(50% - 495px)}}
 #fin{min-height:100%;background:linear-gradient(90deg,var(--ros) 50%,var(--mos) 50%);display:flex;flex-direction:column}
 #fin .arr{flex:1;width:100%;max-width:1000px;margin:auto;padding:24px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,3vw,44px);align-items:center}
 #fin .arr>svg{width:100%;max-height:62vh;overflow:visible}
@@ -136,7 +165,13 @@ header :focus-visible,#fin :focus-visible{outline-color:var(--roj);outline-offse
 @media(max-width:640px){#fin .arr{grid-template-columns:minmax(0,1fr);padding-top:16px}#fin .arr>svg{height:38vh}h1{flex:1 0 100%}#ronda{flex:1}header{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#agua .aleta{left:20%}#agua .aleta:nth-of-type(2){left:72%}}
 </style></head><body>
-<main id="juego">
+<main id="ini">
+<div class="cartel"><h1>Salva <span>æ</span>l malo</h1></div>
+<div class="exp"><p>Salen dos malos colgados de una cuerda. <b>Toca al que salvarías</b> y el otro se va al agua con los patitos.</p><p>El que salvas se queda y sale otro. Tras 5 elecciones, sabrás con qué malo te quedas.</p>
+<div class="bot"><button type="button" id="empezar">Empezar</button><button type="button" id="seguir" hidden>Seguir la partida</button></div></div>
+<div class="olas"><div id="asoman" aria-hidden="true"></div><svg viewBox="0 0 800 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#0d5c68" d="M0 34V16Q25 2 50 16T100 16T150 16T200 16T250 16T300 16T350 16T400 16T450 16T500 16T550 16T600 16T650 16T700 16T750 16T800 16V34Z"/></svg></div>
+</main>
+<main id="juego" hidden>
 <header><h1>Salva <span>æ</span>l malo</h1><p id="ronda"></p><button id="atras" type="button">Me arrepiento</button></header>
 <div id="esc">
 <svg id="fondo" viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#f58aa5" d="M0 0h400v400H0z"/><path fill="#f6b92f" d="M400 0h400v400H400z"/><path fill="#ee6f90" d="M0 400V300l40-20v-70l12-26 12 26v50h30v-90l16-34 16 34v90h34v-40l12-26 12 26v70l90 40 126 10v60z"/><path fill="#e9a013" d="M400 400v-60l90-20 90-150q20 14 44 0l84 130 92 40v60z"/><path fill="#e2542f" d="M580 170q20 14 44 0l12 20-14 34-10-22-14 40-8-36-18 8z"/><path fill="#6b3b2a" d="M0 0h800v24H0z"/><path fill="#1e1322" d="M0 24h800v5H0z"/></svg>
@@ -170,18 +205,18 @@ const M=[
 p:'Se agarra a la cuerda igual que al cargo: con las dos manos.',g:'Está a salvo y ya pregunta cuánto dura el mandato.',c:'Ha caído, pero no piensa reconocer la piscina.',t:'Has salvado a alguien que no pensaba soltarse de todas formas.'},
 {n:'Abascal',d:()=>cuerpo('#e8eef4',{l:'#3a4a3c',x:P('M57 152Q72 142 84 140L92 224L55 220Z','#4c6350')+P('M143 152Q128 142 116 140L108 224L145 220Z','#4c6350')+P('M86 140L100 162L114 140Z','#e3b189')})+cara('#e3b189')+P('M59 92Q64 108 78 106Q100 98 122 106Q136 108 141 92Q144 128 100 156Q56 128 59 92Z','#2c211d')+pelo('#2c211d','M57 84Q50 34 100 32Q150 34 143 84Q138 60 122 54Q96 44 76 56Q62 64 57 84Z')+ojos(84)+cejas(74,'#2c211d',6)+nariz('#cd976f')+L('M86 119Q100 124 114 119','#e59a8a',5),
 p:'Ha venido a caballo. El caballo, más listo, se ha quedado en la orilla.',g:'Saca pecho. La camisa pide ayuda por los botones.',c:'Cae con la barbilla alta, que es lo último que se moja.',t:'Te pierden una buena barba y las entradas triunfales, aunque falte el caballo.'},
-{n:'El fantasma pesado',d:()=>P('M46 110Q42 30 100 30Q158 30 154 110Q164 190 176 236Q156 250 142 234Q128 272 108 246Q92 280 76 244Q58 262 50 236Q36 246 26 230Q42 180 46 110Z','#b9a6ea')+P('M118 34Q156 50 154 110Q164 190 176 236Q156 250 142 234Q134 252 124 254Q140 130 118 34Z','#0002',N)+L('M50 150Q24 140 22 116','#b9a6ea',16)+L('M150 150Q176 140 178 116','#b9a6ea',16)+E(100,40,50,9,'#2b6e63')+P('M70 38Q68 2 100 2Q132 2 130 38Z','#2b6e63')+R(70,27,60,9,'#f6e15a')+C(80,88,17,'#fff')+C(122,84,12,'#fff')+C(84,90,6,K,N)+C(119,86,5,K,N)+P('M68 118Q100 108 134 116Q124 156 98 154Q74 150 68 118Z','#4b2b6e')+P('M88 138Q104 128 116 142Q104 154 92 150Z','#ef7d9a',N),
-p:'Lo has nombrado tres veces sin querer y ahora no se va.',g:'Se instala en tu casa. Dice que solo son mil años.',c:'Atraviesa la piscina, el suelo y al vecino de abajo.',t:'Tienes un imán para la gente que se despide y sigue hablando en la puerta.'},
+{n:'Bitel',d:()=>cuerpo('#8a4f7d',{l:'#4b5a6b',x:P('M82 142L100 172L118 142Z','#fff')+P('M60 158L84 140L92 166M140 158L116 140L108 166','#a4668f','stroke-width="3"')})+cara('#efc4a0')+pelo('#a9672f','M56 92Q40 60 58 44Q66 22 90 32Q110 18 126 34Q152 34 150 60Q156 78 144 92Q142 72 130 62Q100 70 78 58Q62 70 56 92Z')+ojos(87)+gafas('#1f6f8b')+L('M70 68Q82 60 92 68M108 68Q118 60 130 68','#7a4720',5)+nariz('#d9a27c')+P('M84 114Q100 108 116 114Q112 130 100 130Q88 130 84 114Z','#7c1f28')+R(140,170,56,72,'#c98b4b')+R(146,180,44,56,'#fff','stroke-width="2"')+R(158,164,20,12,'#9aa5ad')+L('M152 192L156 196L162 187M152 208L156 212L162 203M152 224L156 228L162 219','#2f9e63',3)+L('M168 193H184M168 209H184M168 225H184','#7a8794',3),
+p:'Antes de elegir, propone consensuar los criterios de evaluación del rescate.',g:'Tu elección cumple el criterio 3.2, pero le falta una rúbrica.',c:'La zambullida se valora con un «en proceso». Mañana, recuperación.',t:'Contigo no se pide ni una pizza sin ponderar antes la masa, el queso y la actitud.'},
 {n:'Putin',d:()=>cuerpo('#24262e',{x:traje('#8d1f2d')})+cara('#f0cdb0')+pelo('#c9b28a','M58 94Q54 66 68 54L74 58Q64 70 63 94ZM142 94Q146 66 132 54L126 58Q136 70 137 94Z')+L('M72 46Q98 34 126 46M80 42Q100 36 120 41','#c9b28a',4)+P('M72 84H95L92 93H74ZM105 84H128L126 93H108Z','#fff')+C(86,88,4,'#3b6f9c',N)+C(114,88,4,'#3b6f9c',N)+L('M71 80L95 83M129 80L105 83','#a58a63',5)+nariz('#d8ab8a')+L('M88 122H112',K,4),
 p:'Mira la cuerda del vecino como si también fuera suya.',g:'Sonríe. Nadie lo había visto nunca y da más miedo.',c:'La piscina medía ocho metros. Su mesa era más larga.',t:'Te sientes cómodo en reuniones con mesas larguísimas y silencios todavía más largos.'},
 {n:'M. Rajoy',d:()=>cuerpo('#39465e',{x:traje('#3c78b8')})+cara('#efc6a6')+P('M59 90Q66 110 80 108Q100 100 120 108Q134 110 141 90Q144 144 100 146Q56 144 59 90Z','#e6e4df')+pelo('#4e443f','M57 82Q50 34 100 34Q150 34 143 82Q136 62 120 56Q92 60 78 54Q64 62 57 82Z')+ojos(86)+gafas('#5b4a3c')+L('M72 72Q82 66 92 72M108 72Q118 66 128 72','#4e443f',5)+nariz('#d9a585')+L('M86 120Q100 126 114 120','#b5655a',5),
 p:'Cuelga con calma, esperando a que el problema se resuelva solo.',g:'El problema se ha resuelto solo. Método confirmado.',c:'Cae a paso ligero, como quien sale a andar por la mañana.',t:'Tu estrategia favorita es no hacer nada, y te funciona más de lo que admites.'},
 {n:'Ábalos',d:()=>cuerpo('#3b3b45',{x:P('M82 142L100 172L118 142Z','#dfe8f2')})+E(100,94,47,49,'#e9ba95')+P('M57 104Q100 118 143 104Q142 143 100 144Q58 143 57 104Z','#b9aba2')+pelo('#8f8d8c','M53 88Q46 36 100 34Q154 36 147 88Q142 62 124 54Q100 46 76 54Q58 62 53 88Z')+ojos(86)+L('M74 98Q82 103 91 98M109 98Q118 103 126 98','#bd8a69',3)+cejas(76,'#5c5856',7)+nariz('#d79f78')+L('M84 124Q100 120 116 124',K,4),
 p:'Fue ministro de Transportes y hoy su único transporte es una cuerda.',g:'Pregunta si el rescate incluye billete de vuelta.',c:'Trayecto directo a la piscina, sin paradas y puntual.',t:'Eres de los que llevan a todo el mundo en coche y luego nadie pone gasolina.'},
-{n:'Cerdán',d:()=>cuerpo('#56606b',{x:P('M82 142L100 170L118 142Z','#fff')})+cara('#ecbf9c')+P('M60 102Q100 114 140 102Q138 138 100 139Q62 138 60 102Z','#a39a94')+pelo('#6e6a68','M58 80Q54 40 100 38Q146 40 142 80L134 60Q100 50 66 60Z')+ojos(86)+L('M72 75H93M107 75H128','#55504e',6)+nariz('#d9a27c')+L('M88 122Q100 126 112 122',K,4),
-p:'Fue secretario de Organización y no ha organizado ni su rescate.',g:'Abre una hoja de cálculo para apuntar quién tiró de la cuerda.',c:'La caída, eso sí, ha quedado muy bien organizada.',t:'Eres quien monta las cenas de grupo y acaba pagando la señal.'},
-{n:'Nacho Abad',d:()=>cuerpo('#2f5d8a',{x:P('M82 142L100 174L118 142Z','#fff')})+cara('#edbf98')+P('M60 100Q100 116 140 100Q138 138 100 139Q62 138 60 100Z','#8d6f5a')+pelo('#3a2a22','M58 82Q48 30 92 32Q112 16 138 34Q150 52 142 82Q138 64 126 58Q96 62 78 54Q64 64 58 82Z')+ojos(86)+L('M70 74Q82 64 92 73M108 73Q118 64 130 74','#3a2a22',5)+nariz('#d9a077')+P('M82 114Q100 110 118 114Q112 134 100 134Q88 134 82 114Z','#7c1f28')+L('M158 212L136 158',K,14)+L('M158 212L136 158','#555b66',6)+E(131,146,13,16,'#d92b2b')+R(120,162,24,14,'#fff'),
-p:'Lleva veinte minutos retransmitiendo en directo su propia cuerda.',g:'Conecta en directo con quien lo ha salvado: tú.',c:'Última hora: el agua está mojada. Ampliamos en un momento.',t:'Pones la tele de fondo «solo un rato» y acabas opinando a gritos.'},
+{n:'Carmen Ortí',d:()=>P('M56 84Q44 30 100 28Q156 30 144 84Q146 120 154 140Q130 152 100 150Q70 152 46 140Q54 120 56 84Z','#7a5236')+cuerpo('#b8443f',{l:'#33384a',x:P('M82 142L100 170L118 142Z','#fff')})+cara('#f1cbaa')+pelo('#8d6242','M57 92Q50 38 100 36Q150 38 143 92Q138 66 118 52Q92 72 66 68Q60 78 57 92Z')+ojos(88)+L('M72 75Q82 69 92 75M108 75Q118 69 128 75','#6b4630',4)+nariz('#dba883')+L('M85 117Q100 126 115 117','#b5423f',5)+R(136,194,60,38,'#fff')+L('M136 194L166 214L196 194','#9aa5ad',3)+`<text x="166" y="229" font-size="17" text-anchor="middle" fill="${K}" stroke="none" font-family="Lilita One,Impact,sans-serif">75 €</text>`,
+p:'Abre la negociación del rescate con 75 €. Le parece suficiente para la cuerda, la polea y los patos.',g:'Agradece el rescate con 75 €, a cobrar en cómodos plazos.',c:'El flotador costaba 76.',t:'Eres quien pone cinco euros para el regalo común y pregunta si sobra algo.'},
+{n:'Chema',d:()=>cuerpo('#6f8f9f',{l:'#a9b4bb',z:'#f58aa5',x:L('M88 142V164M112 142V160','#fff',4)+P('M72 206Q100 214 128 206L132 222Q100 230 68 222Z','#5d7a89','stroke-width="3"')})+cara('#efc09a')+P('M60 104Q100 118 140 104Q138 138 100 139Q62 138 60 104Z','#b79378')+pelo('#5b4030','M56 86Q46 58 62 46L56 34L76 38L84 22L98 34L116 22L122 38L142 34L138 50Q152 64 144 86Q138 66 122 58Q96 64 76 56Q62 66 56 86Z')+P('M72 88Q82 80 92 88Q90 97 82 97Q74 97 72 88ZM108 88Q118 80 128 88Q126 97 118 97Q110 97 108 88Z','#fff')+P('M71 89Q82 76 93 89ZM107 89Q118 76 129 89Z','#d9a27c')+C(82,92,3,K,N)+C(118,92,3,K,N)+nariz('#d9a27c')+E(100,123,9,7,'#7c1f28')+E(168,186,30,19,'#fff')+L('M156 186H180','#d5dbe0',3)+`<text x="158" y="64" font-size="24" text-anchor="middle" fill="${K}" stroke="none" font-family="Lilita One,Impact,sans-serif">z</text>`+`<text x="176" y="42" font-size="32" text-anchor="middle" fill="${K}" stroke="none" font-family="Lilita One,Impact,sans-serif">Z</text>`,
+p:'Lleva colgado desde las ocho y lo ha apuntado como jornada completa.',g:'Bien, pero que lo suban mañana, que hoy ya no le da la vida.',c:'Ha caído porque nadar hacia arriba le parecía mucho trabajo.',t:'Tu frase es «eso lo miramos después de las vacaciones». No dices de cuáles.'},
 {n:'Salva, el malo',d:()=>cuerpo('#ef7d3c',{l:'#3e7cb1',x:[[72,162],[122,170],[80,214],[126,212],[100,176]].map(a=>C(...a,6,'#ffe27a','stroke-width="2"')).join('')})+R(68,224,29,30,'#fff')+L('M70 233L95 240M70 246L95 236','#bcbcbc',3)+cara('#eebd95')+P('M57 74Q56 34 100 34Q144 34 143 74Z','#2f8f83')+P('M54 70Q100 58 150 70Q176 74 178 84Q140 84 100 78Q74 78 54 82Z','#247268')+P('M64 86H97L93 104H70ZM103 86H136L130 104H107Z',K)+L('M96 89H104',K,5)+L('M72 91L82 91M111 91L121 91','#8fb',3)+L('M84 118Q104 130 118 112',K,4)+R(4,204,44,34,'#fff')+L('M11 214H40M11 222H36M11 230H28','#7a8794',3),
 p:'Hoy no podía caerse: tiene médico, fontanero y un paquete que recoger.',g:'Te lo agradecería, pero justo le ha surgido una cosa.',c:'Por una vez ha llegado puntual a algún sitio.',t:'Le salvas porque te cae bien. El lunes su trabajo lo haces tú.'},
 {n:'Técnico del SAI',d:()=>cuerpo('#3568b8',{x:R(74,164,52,20,'#f6e15a')+`<text x="100" y="180" font-size="16" font-weight="800" text-anchor="middle" fill="${K}" stroke="none" font-family="Karla,sans-serif">SAI</text>`})+cara('#f2c8a4')+P('M56 72Q58 30 100 30Q142 30 144 72Q100 60 56 72Z','#d92b2b')+P('M44 74Q50 62 76 64L72 74Z','#a81f1f')+E(82,88,12,12,'#fff')+E(118,88,12,12,'#fff')+C(77,85,4,K,N)+C(124,92,4,K,N)+L('M70 70Q80 62 92 70M108 66Q120 58 130 68','#6b4a30',5)+nariz('#dba37b')+E(100,122,8,6,'#7c1f28')+L('M42 211Q10 220 20 250Q40 274 60 250','#333',6)+L('M158 211Q196 214 184 178','#333',6)+R(174,156,20,22,'#e9e9e9')+L('M180 156V146M188 156V146',K,4)+`<text x="152" y="52" font-size="40" fill="#fff" stroke-width="3" font-family="Lilita One,Impact,sans-serif">?</text>`,
@@ -202,20 +237,21 @@ p:'Lleva una lista de rencores desde 1482. Acabas de entrar tú.',g:'Tacha tu no
 const dib=(m,vb='0 0 200 280',soga=1)=>`<svg viewBox="${vb}" aria-hidden="true" stroke="${K}" stroke-width="4" stroke-linejoin="round">${soga?`<g class="soga">${L('M52 -900V196M148 -900V196',K,11)+L('M52 -900V196M148 -900V196','#ecd09a',5)}</g>`:''}${m.d()}${soga?lazo:''}</svg>`;
 const gotas=[[-80,-90],[-45,-140],[-12,-110],[22,-150],[52,-105],[84,-80]].map(a=>`<span class="gota" style="--x:${a[0]}px;--y:${a[1]}px"></span>`).join('');
 // --- partida: orden de los 16 y lista de elecciones; todo lo demás se calcula ---
-let S,t=0,G={};
-const TURNO=5,
-save=()=>{try{localStorage.setItem('salva-ael-malo-3',JSON.stringify(S))}catch(e){}},
+let S,t=0,G={},enIni=true;
+const TURNO=6, // personajes por partida: hay una elección menos
+save=()=>{try{localStorage.setItem('salva-ael-malo-4',JSON.stringify(S))}catch(e){}},
 mezcla=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
 // los de la partida anterior no repiten en la siguiente
 nueva=()=>{const x=S?S.o:[];S={o:mezcla(M.map((_,i)=>i).filter(i=>!x.includes(i))).slice(0,TURNO),e:[]}},
 vale=s=>s&&Array.isArray(s.o)&&s.o.length===TURNO&&new Set(s.o).size===TURNO&&s.o.every(i=>M[i])&&Array.isArray(s.e)&&s.e.length<TURNO&&s.e.every(x=>x===0||x===1);
 // el salvado se queda en su lado; en el hueco del otro entra el siguiente
 function mira(){const par=[S.o[0],S.o[1]],f=[];let n=2;for(const x of S.e){f.unshift(par[1-x]);if(n===TURNO)return{gan:par[x],f};par[1-x]=S.o[n++]}return{par,f,sig:S.e.length?S.e[S.e.length-1]:-1}}
-function pinta(){clearTimeout(t);t=0;G=mira();const fin=G.gan!=null;$('juego').hidden=fin;$('fin').hidden=!fin;$('esc').className='';
+function pinta(){clearTimeout(t);t=0;G=mira();const fin=!enIni&&G.gan!=null;$('ini').hidden=!enIni;$('juego').hidden=enIni||fin;$('fin').hidden=!fin;$('esc').className='';
+if(enIni){$('seguir').hidden=!S.e.length;return}
 if(fin)return final();
 $('ronda').textContent=`Elección ${S.e.length+1} de ${TURNO-1}`;
 $('atras').disabled=!S.e.length;
-G.par.forEach((id,i)=>{const m=M[id],b=$('l'+i);q=i===G.sig,x=q?m.g:m.p;b.className=q?'lado queda':'lado';b.setAttribute('aria-label',`Salvar a ${m.n}. ${x}`);
+G.par.forEach((id,i)=>{const m=M[id],b=$('l'+i),q=i===G.sig,x=q?m.g:m.p;b.className=q?'lado queda':'lado';b.setAttribute('aria-label',`Salvar a ${m.n}. ${x}`);
 b.innerHTML=`<span class="v">${dib(m)}</span>${gotas}<span class="sello">¡Salvado!</span><span class="txt"><span class="nom">${m.n}</span><span class="dice">${x}</span><span class="sal">${q?'Salvar otra vez':'Salvar'}</span></span>`});}
 function elige(x){if(t){pinta();return}if(!G.par)return;
 const a=M[G.par[x]],b=M[G.par[1-x]];S.e.push(x);save();$('esc').className='ya';$('atras').disabled=true;
@@ -227,11 +263,14 @@ $('fin').innerHTML=`<div class="arr">${dib(m,'0 0 200 280',0)}<div id="carta"><p
 $('otra').onclick=()=>{nueva();save();pinta();$('l0').focus({preventScroll:true})};
 $('copia').onclick=async e=>{const b=e.currentTarget,x=`Salva æl malo: me quedo con ${m.n}. El último en caer ha sido ${s.n}. ${m.t} ¿Y tú, a quién salvas?`;
 try{await navigator.clipboard.writeText(x);b.textContent='Copiado'}catch(_){const p=document.createElement('p');p.textContent=x;p.style.userSelect='all';b.parentNode.before(p);b.textContent='Cópialo de aquí arriba'}}}
+$('asoman').innerHTML=['El brujo rencoroso','Técnico del SAI'].map(n=>dib(M.find(m=>m.n===n),'10 -4 180 180',0)).join('');
+const entra=()=>{enIni=false;pinta();scrollTo(0,0);$('l0').focus({preventScroll:true})};
+$('empezar').onclick=()=>{if(S.e.length)nueva();save();entra()};$('seguir').onclick=entra;
 $('l0').onclick=()=>elige(0);$('l1').onclick=()=>elige(1);
 $('atras').onclick=()=>{S.e.pop();save();pinta()};
 addEventListener('keydown',e=>{if($('juego').hidden||e.repeat)return;if(e.key==='ArrowLeft')elige(0);if(e.key==='ArrowRight')elige(1)});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-const va=d=>{let s=d;if(!vale(s))try{s=JSON.parse(localStorage.getItem('salva-ael-malo-3'))}catch(e){}if(vale(s)&&(s.e.length<TURNO-1||s===d))S=s;else nueva();pinta()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,enIni}));
+const va=d=>{if(vale(d)){S={o:d.o,e:d.e};enIni=d.enIni!==false}else{let g;try{g=JSON.parse(localStorage.getItem('salva-ael-malo-4'))}catch(e){}if(vale(g)&&g.e.length<TURNO-1)S=g;else nueva()}pinta()};
 hot?.ready?hot.ready(va):va(hot?.data);
 }
 </script></body></html>
