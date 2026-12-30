@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Reyes Magos</title>
+<meta name="claude:search" content="Videojuego arcade de baloncesto navideño a pantalla completa, con atardecer de neón. Se lanza el balón a la canasta con la respuesta correcta, los tres Reyes Magos comentan cada tiro, se reúnen cinco pistas y un tiro final abre un regalo sorpresa.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Exo+2:wght@500;700&display=swap">
+<style>
+:root{--rosa:#ff3d9a;--nar:#ff9a5a;--turq:#3ff0e0;--oro:#ffd27a;--noche:#1b0b3b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--noche)}
+body{color:#fff;font:500 16px/1.35 "Exo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:5}
+[hidden]{display:none!important}
+.arc{font-family:Bungee,system-ui,sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="bg"></canvas>
+
+<style>
+#play{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;gap:8px;max-width:900px;margin:auto;padding:10px 12px 12px}
+#hud{display:flex;align-items:center;gap:8px;background:#0d0422;border:2px solid var(--rosa);border-radius:12px;padding:6px 10px}
+#pts{font-size:1.35rem;color:var(--nar);min-width:2.6ch;line-height:1}
+#inv{flex:1;display:flex;justify-content:center;gap:5px}
+#inv span{width:40px;height:34px;border-radius:8px;border:2px dashed #6a4a9c;display:grid;place-items:center;font-size:.85rem;color:#8d6fc0}
+#inv span.on{border:2px solid var(--oro);background:#4a1466;color:var(--oro)}#inv span.new{animation:pop .5s}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.5)}}
+#snd{width:36px;height:36px;font-size:1.1rem}
+#jumbo{background:#0d0422e8;border:3px solid var(--turq);border-radius:12px;padding:8px 12px;text-align:center;font-size:clamp(1rem,4.6vw,1.45rem);line-height:1.2;color:#fff}
+#jumbo small{display:block;font-size:.72rem;color:var(--turq)}
+#hoops{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-content:space-evenly;justify-items:center}
+.tab{width:100%;max-width:190px;height:66px;margin-bottom:46px;background:#fff5fbee;color:var(--noche);border:4px solid var(--rosa);border-radius:6px;font-weight:700;font-size:1rem;line-height:1.1;padding:2px 6px;transition:transform .15s,opacity .3s}
+.tab.aim{border-color:var(--turq);transform:scale(1.07)}
+.tab.mal{opacity:.35;text-decoration:line-through}.tab.bien{background:var(--oro);border-color:#fff}
+#hoops.uno{grid-template-columns:1fr}
+#ball{height:92px;touch-action:none;cursor:grab;position:relative}
+#ball p{position:absolute;bottom:-4px;left:0;right:0;margin:0;text-align:center;font-size:.8rem;font-weight:700;text-shadow:0 1px 4px #000}
+#meter{position:relative;height:30px;border-radius:15px;background:#0d0422;border:3px solid #fff;overflow:hidden}
+#zone{position:absolute;top:0;bottom:0;background:#25d07d}
+#needle{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--rosa);box-shadow:0 0 8px #fff}
+@media (min-width:700px){#hoops{grid-template-columns:repeat(4,1fr)}}
+@media (max-height:560px){.tab{height:46px;margin-bottom:36px}#ball{height:66px}}
+</style>
+<div id="play" hidden>
+  <div id="hud"><div id="pts" class="arc" aria-label="Puntos">0</div><div id="inv" aria-label="Pistas conseguidas"></div><button id="snd" aria-label="Sonido">🔊</button></div>
+  <div id="jumbo" class="arc"></div>
+  <div id="hoops"></div>
+  <div id="ball"><p id="hint"></p></div>
+  <div id="meter" hidden><div id="zone"></div><div id="needle"></div></div>
+  <button id="dlg"><span id="face"></span><span id="txt"><b id="who" class="arc"></b><span id="say" aria-live="polite"></span></span><span id="nx" class="arc">▼</span></button>
+</div>
+<style>
+#dlg{display:flex;align-items:center;gap:10px;text-align:left;min-height:106px;background:#0d0422f2;border:3px solid #fff;border-radius:14px;padding:8px 12px;position:relative;width:100%}
+#face{flex:0 0 74px;height:82px}#face svg{width:100%;height:100%}
+#txt{flex:1;min-width:0}#who{display:block;color:var(--rosa);font-size:.8rem}
+#nx{position:absolute;right:12px;bottom:6px;color:var(--turq);animation:blk .8s steps(2) infinite}
+@keyframes blk{50%{opacity:.15}}
+#over{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;overflow:auto}
+#over.osc{background:#1b0b3bd9}
+#over>*{max-width:440px;flex-shrink:0}
+#over h1{margin:0;font-size:clamp(2.1rem,11vw,3.6rem);line-height:.98;color:#fff;text-shadow:0 3px 0 var(--rosa),0 6px 0 #7a1f8d,0 10px 24px #000}
+#over h1 em{font-style:normal;color:var(--oro)}
+#over p{margin:0;font-size:1.1rem;font-weight:700;text-shadow:0 1px 6px #000}
+.start{font-size:1.15rem;padding:15px 26px;border-radius:12px;background:linear-gradient(#ffb36b,var(--rosa));color:var(--noche);border:3px solid #fff;box-shadow:0 6px 0 #7a1f8d}
+.start:active{transform:translateY(5px);box-shadow:0 1px 0 #7a1f8d}
+#gift{width:min(62vw,250px)}#gift svg{width:100%;display:block}
+#gift.sh{animation:sh .45s}@keyframes sh{20%{transform:rotate(-9deg) scale(1.08)}50%{transform:rotate(9deg) scale(1.1)}80%{transform:rotate(-5deg)}}
+.art{width:100%;border-radius:14px;border:4px solid #fff;display:block;animation:ent .6s}
+@keyframes ent{0%{transform:scale(.2) rotate(-12deg);opacity:0}}
+.tk{width:100%;background:var(--oro);color:var(--noche);border-radius:14px;padding:14px;border:3px dashed var(--noche);animation:ent .6s}
+.tk b{display:block;font-size:1.5rem;line-height:1.1}
+.pis{display:flex;gap:8px;justify-content:center;font-size:1.3rem}.pis span{background:#4a1466;border:3px solid var(--oro);color:var(--oro);border-radius:10px;padding:8px 10px}
+</style>
+<div id="over"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $=i=>document.getElementById(i),R=Math.random,PI=Math.PI,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- TEXTOS: cambia aquí preguntas y bromas ---------- */
+const Q=[
+{k:0,p:"¿A qué ciudad te vas este verano a practicar inglés?",o:["Dublín","Benidorm","Londres","Hogwarts"],ok:0,pista:"☘️",
+ ko:{1:"Allí el inglés se practica… con los jubilados británicos.",2:"Caliente, pero te has equivocado de isla.",3:"Tu lechuza aún no ha llegado."},si:"Yes! Very good. Ya puedes pedir fish and chips sin señalar."},
+{k:1,p:"¿Cuál es tu deporte favorito?",o:["Petanca","Baloncesto","Sofing (modalidad siesta)","Ajedrez subacuático"],ok:1,pista:"🏀",
+ ko:{0:"Para eso te quedan unos 60 años.",2:"Tienes nivel olímpico, pero no.",3:"Glub. No."},si:"¡Canasta! Limpia, sin tocar el aro."},
+{k:2,p:"¿Qué operación da 18?",o:["9 + 8","3 × 7","6 × 3","20 − 3"],ok:2,pista:"18",
+ ko:{0:"Casi. Los Reyes usamos calculadora, ¿eh?",1:"Te has venido muy arriba.",3:"Por uno. El VAR lo ha revisado."},si:"¡Matemático! Guarda ese 18, que igual te suena pronto."},
+{k:0,p:"¿Qué mes tiene solo 28 días (en un año normal)?",o:["Enero","Junio","Exámenes (ese dura 90)","Febrero"],ok:3,pista:"FEB",
+ ko:{0:"Enero no se acaba nunca, ya lo sabes.",1:"Junio tiene 30 y muchas ganas de vacaciones.",2:"Sensación correcta, respuesta incorrecta."},si:"¡Exacto! El mes más bajito… pero puede dar grandes alegrías."},
+{k:1,p:"Un sinónimo de trofeo",o:["Taza","Copa","Táper","Calcetín"],ok:1,pista:"🏆",
+ ko:{0:"Eso es para el Cola Cao.",2:"Devuélvelo, que es de tu madre.",3:"Eso es lo que traemos cuando no hay premio."},si:"¡COPA! Espera… 18… febrero… baloncesto… 🤔"}];
+const INTRO=[[0,"Andreu, hemos revisado tus notas y estamos impresionados."],[1,"Lo de tu habitación también lo hemos revisado. De eso hablamos otro día."],[2,"Lanza el balón a la canasta correcta. Cinco aciertos y hay regalo. Los camellos están en doble fila, así que rapidito."]];
+const FALLO=["¡Aro! Los camellos se han tapado los ojos.","Casi. Te agrando la zona verde, pero no se lo digas a nadie.","Tranquilo, hasta los grandes fallan tiros libres."];
+const GIFT=["Tócalo para abrirlo","Lleva mucho celo. Lo envolvió Gaspar.","¡Una más, que ya cede!"];
+/* ---------- Reyes ---------- */
+const NOM=["MELCHOR","GASPAR","BALTASAR"];
+function king(k){const s=["#f3c9a5","#eebb92","#7a4a2c"][k],b=["#f4f4f8","#b5562a","#1d1220"][k],c=["#e0245e","#1f9e8f","#7b3fe0"][k];
+return `<svg viewBox="0 0 80 88" aria-hidden="true"><path d="M8 88q4-26 32-26t32 26z" fill="${c}"/><path d="M14 84q26-14 52 0" stroke="#fff" stroke-width="6" fill="none"/><circle cx="40" cy="42" r="21" fill="${s}"/><path d="M19 42q0 32 21 34 21-2 21-34-5 10-12 9-9-5-18 0-7 1-12-9z" fill="${b}"/><path d="M33 58q7 6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="40" r="3" fill="#1b0b3b"/><circle cx="48" cy="40" r="3" fill="#1b0b3b"/><path d="M18 28L15 6l13 10L40 2l12 14L65 6l-3 22z" fill="#ffd27a" stroke="#b9772a" stroke-width="2"/><circle cx="40" cy="20" r="4" fill="${c}"/></svg>`}
+/* ---------- Sonido ---------- */
+let ac,mute=false;
+function tone(f,d,t='square',v=.07,w=0,f2){if(mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,a);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d)}
+const S={bote:()=>tone(150,.14,'sine',.3,0,60),tiro:()=>tone(250,.3,'sine',.1,0,700),aro:()=>{tone(320,.3,'triangle',.2);tone(487,.25,'triangle',.12)},
+ si:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,'square',.06,i*.08)),boc:()=>{tone(170,1,'sawtooth',.12);tone(174,1,'sawtooth',.12)},
+ win:()=>[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,.22,'square',.07,i*.13)),tic:()=>tone(900,.02,'square',.012)};
+addEventListener('pointerdown',()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch{}},true);
+$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'🔇':'🔊'};
+/* ---------- Escenario ---------- */
+const bg=$('bg'),fx=$('fx'),B=bg.getContext('2d'),F=fx.getContext('2d'),base=document.createElement('canvas');let W,H,D;
+function palm(c,x,y,h,d){c.lineCap='round';c.strokeStyle='#1b0b3b';c.lineWidth=h*.055;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+d*h*.14,y-h*.5,x,y-h);c.stroke();c.lineWidth=h*.045;
+ for(const [a,b] of [[-.42,.12],[-.36,-.14],[-.1,-.26],[.2,-.24],[.4,-.08],[.38,.16]]){c.beginPath();c.moveTo(x,y-h);c.quadraticCurveTo(x+a*h*.55,y-h+b*h-h*.12,x+a*h,y-h+b*h+h*.1);c.stroke()}}
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const c of[bg,fx,base]){c.width=W*D;c.height=H*D}
+ B.setTransform(D,0,0,D,0,0);F.setTransform(D,0,0,D,0,0);const c=base.getContext('2d');c.setTransform(D,0,0,D,0,0);
+ const h=H*.66;let g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#25104f');g.addColorStop(.45,'#8d2378');g.addColorStop(.8,'#ff3d9a');g.addColorStop(1,'#ffb36b');c.fillStyle=g;c.fillRect(0,0,W,h);
+ const r=Math.min(W*.34,H*.24);g=c.createLinearGradient(0,h-r*1.4,0,h);g.addColorStop(0,'#fff0b0');g.addColorStop(1,'#ff7a5a');c.save();c.beginPath();c.arc(W/2,h-r*.4,r,0,7);c.clip();c.fillStyle=g;for(let y=h-r*1.4,i=0;y<h;i++){const b=r*.24-i*r*.018;c.fillRect(0,y,W,b);y+=b+i*r*.014}c.restore();
+ c.fillStyle='#3a1260';let x=0,i=0;while(x<W){const w=22+(i*37%30),t=20+(i*53%70)*(Math.abs(x-W/2)/(W/2)*.8+.2);c.fillRect(x,h-t,w,t);c.fillStyle='#ffd27a';for(let j=6;j<t-6;j+=11)if((i+j)%3)c.fillRect(x+6+(j%2)*7,h-t+j,3,4);c.fillStyle='#3a1260';x+=w+2;i++}
+ palm(c,W*.07,h+20,H*.34,1);palm(c,W*.94,h+20,H*.28,-1);
+ g=c.createLinearGradient(0,h,0,H);g.addColorStop(0,'#c65a3c');g.addColorStop(1,'#6a1f5c');c.fillStyle=g;c.fillRect(0,h,W,H-h);
+ c.strokeStyle='#ffffff30';c.lineWidth=2;for(let a=-14;a<=14;a++){c.beginPath();c.moveTo(W/2+a*W*.07,h);c.lineTo(W/2+a*W*.24,H);c.stroke()}
+ c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.moveTo(0,h);c.lineTo(W,h);c.stroke();c.beginPath();c.ellipse(W/2,h,W*.42,(H-h)*.55,0,0,PI);c.stroke();
+ if(calm)frameBg(0)}
+const nieve=Array.from({length:46},()=>({x:R(),y:R(),r:1+R()*2.6,v:.03+R()*.06}));
+function frameBg(t){B.setTransform(1,0,0,1,0,0);B.drawImage(base,0,0);B.setTransform(D,0,0,D,0,0);
+ const n=Math.ceil(W/38);B.strokeStyle='#0d0422';B.lineWidth=2;B.beginPath();for(let i=0;i<=n;i++){const x=i*38,y=8+Math.abs(Math.sin(i*.55))*15;i?B.lineTo(x,y):B.moveTo(x,y)}B.stroke();
+ for(let i=0;i<=n;i++){const on=(i+Math.floor(t*2))%3;B.globalAlpha=on?1:.35;B.fillStyle=['#3ff0e0','#ffd27a','#ff3d9a'][i%3];B.beginPath();B.arc(i*38,13+Math.abs(Math.sin(i*.55))*15,5,0,7);B.fill()}
+ B.globalAlpha=.85;B.fillStyle='#fff';for(const s of nieve){B.beginPath();B.arc((s.x+Math.sin(t*.6+s.y*9)*.02)*W,((s.y+t*s.v)%1)*H,s.r,0,7);B.fill()}B.globalAlpha=1}
+/* ---------- Balón, aros y partículas ---------- */
+let ball=null,parts=[],aim=null,rims=[],shake=0;
+const home=()=>{const r=$('ball').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2-6}};
+function readRims(){rims=[...document.querySelectorAll('.tab')].map(e=>{const l=e.offsetParent?e.getBoundingClientRect():null;return l&&{e,x:l.left+l.width/2,y:l.bottom+9,w:27,sw:0}}).filter(Boolean)}
+function drawBall(x,y,r,a){F.save();F.translate(x,y);F.rotate(a);F.fillStyle='#f47a20';F.strokeStyle='#1b0b3b';F.lineWidth=Math.max(1.5,r*.08);F.beginPath();F.arc(0,0,r,0,7);F.fill();F.stroke();F.beginPath();F.moveTo(-r,0);F.lineTo(r,0);F.moveTo(0,-r);F.lineTo(0,r);F.moveTo(-r*.7,-r*.7);F.quadraticCurveTo(-r*.05,0,-r*.7,r*.7);F.moveTo(r*.7,-r*.7);F.quadraticCurveTo(r*.05,0,r*.7,r*.7);F.stroke();F.fillStyle='#ffffff50';F.beginPath();F.ellipse(-r*.35,-r*.5,r*.26,r*.15,-.6,0,7);F.fill();F.restore()}
+function hat(x,y,r){F.save();F.translate(x,y);F.scale(r/40,r/40);F.fillStyle='#e0245e';F.beginPath();F.moveTo(-31,-26);F.quadraticCurveTo(-8,-82,42,-54);F.lineTo(50,-26);F.lineTo(26,-38);F.closePath();F.fill();F.strokeStyle='#fff';F.lineWidth=12;F.lineCap='round';F.beginPath();F.moveTo(-34,-24);F.quadraticCurveTo(0,-48,33,-30);F.stroke();F.fillStyle='#fff';F.beginPath();F.arc(51,-23,9,0,7);F.fill();F.restore()}
+const rimBack=r=>{F.strokeStyle='#a8321a';F.lineWidth=5;F.beginPath();F.ellipse(r.x,r.y,r.w,8,0,PI,2*PI);F.stroke()};
+function rimFront(r){const s=r.sw*8;F.strokeStyle='#ffffffdd';F.lineWidth=1.6;F.beginPath();for(let i=0;i<=5;i++){const a=-1+i*.4;F.moveTo(r.x+a*r.w,r.y+3);F.lineTo(r.x+a*r.w*.5+(i<5?r.w*.2:0),r.y+30+s);F.moveTo(r.x+a*r.w,r.y+3);F.lineTo(r.x+a*r.w*.5-(i?r.w*.2:0),r.y+30+s)}F.stroke();F.strokeStyle='#ff5a2a';F.lineWidth=5;F.beginPath();F.ellipse(r.x,r.y,r.w,8,0,0,PI);F.stroke();r.sw*=.9}
+function boom(x,y,n=60,v=420){if(calm)n=n/4|0;for(let i=0;i<n;i++){const a=R()*7,s=v*(.3+R());parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-160,c:['#ff3d9a','#3ff0e0','#ffd27a','#fff','#ff9a5a'][i%5],l:1.5+R(),r:R()*7})}}
+let last=0;
+function loop(ms){const t=ms/1000,dt=Math.min(.033,t-last);last=t;if(!calm)frameBg(t);
+ F.clearRect(0,0,W,H);F.save();if(shake>0){shake-=dt;if(!calm)F.translate((R()-.5)*9,(R()-.5)*9)}
+ if(!$('play').hidden&&$('over').hidden){rims.forEach(rimBack);if(!(ball&&ball.on)&&!ball?.gone){const h=home();ball=ball||{};ball.x=h.x;ball.y=h.y-(calm?0:Math.abs(Math.sin(t*3.2))*9);ball.r=Math.min(34,$('ball').offsetHeight*.36);ball.a=0}
+  if(aim&&!ball.on){F.fillStyle='#fff';for(let i=1;i<14;i++){const u=i/14;F.beginPath();F.arc(ball.x+(aim.x-ball.x)*u,ball.y+(aim.y-ball.y)*u-Math.sin(u*PI)*70,3.4-u*1.4,0,7);F.fill()}}
+  if(ball.on)step(dt);const behind=ball.on&&ball.f==='in';if(!behind)rims.forEach(rimFront);if(!ball.gone){drawBall(ball.x,ball.y,ball.r,ball.a);if(!ball.on)hat(ball.x,ball.y,ball.r)}if(behind)rims.forEach(rimFront)}
+ F.restore();
+ parts=parts.filter(p=>(p.l-=dt)>0&&p.y<H+20);for(const p of parts){p.vy+=620*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*8;F.save();F.translate(p.x,p.y);F.rotate(p.r);F.fillStyle=p.c;F.fillRect(-4,-2.5,8,5*Math.abs(Math.cos(p.r))+1);F.restore()}
+ if(met){met.t+=dt;const p=.5+.48*Math.sin(met.t*2.3);met.p=p;$('needle').style.left=p*100+'%'}
+ requestAnimationFrame(loop)}
+function step(dt){const b=ball,g=b.to;b.a+=dt*9;
+ if(b.f==='fly'){b.t+=dt/.75;const u=Math.min(1,b.t);b.x=b.sx+(g.x-b.sx)*u+(b.ok?0:g.w*.9*u);b.y=b.sy+(g.y-14-b.sy)*u-Math.sin(u*PI)*Math.min(150,g.y*.6);b.r=b.sr+(19-b.sr)*u;
+  if(u===1){if(b.ok){b.f='in';b.vy=130;g.sw=1.6;S.si();boom(g.x,g.y+10)}else{b.f='out';b.vx=150*(g.x>W/2?-1:1);b.vy=-260;shake=.25;S.aro()}b.cb()}}
+ else{b.vy+=900*dt;b.y+=b.vy*dt;b.x+=(b.vx||0)*dt;if(b.f==='in'&&b.y>g.y+42)b.f='out';if(b.y>H+40){if(b.ok)ball={gone:1};else{ball={x:-99,y:-99,r:1,a:0};S.bote()}}}}
+function shoot(r,ok,cb){if(!r||!ball||ball.on||ball.gone)return;S.tiro();aim=null;ball={...ball,on:1,f:'fly',t:0,sx:ball.x,sy:ball.y,sr:ball.r,to:r,ok,cb}}
+/* ---------- Diálogos ---------- */
+let typ,full='',next=null;
+function say(k,s,fn){clearInterval(typ);$('face').innerHTML=king(k);$('who').textContent=NOM[k];full=s;next=fn||null;$('nx').hidden=!fn;const c=[...s];let i=0;if(calm){$('say').textContent=s;typ=0;return}$('say').textContent='';typ=setInterval(()=>{$('say').textContent=c.slice(0,++i).join('');if(i%3==0)S.tic();if(i>=c.length){clearInterval(typ);typ=0}},22)}
+$('dlg').onclick=()=>{if(met)return tirar();if(typ){clearInterval(typ);typ=0;$('say').textContent=full;return}if(next){const f=next;next=null;f()}};
+/* ---------- Partida ---------- */
+let sc='title',n=0,met=null,busy=true;
+function inv(){$('inv').innerHTML=Q.map((q,i)=>`<span class="arc ${i<n?'on':''} ${i===n-1?'new':''}">${i<n?q.pista:'?'}</span>`).join('');$('pts').textContent=n*3}
+function show(p){$('play').hidden=!p;$('over').hidden=p}
+function go(s){sc=s;met=null;$('meter').hidden=true;$('hoops').className='';({title,intro,q:quest,final,gift,pistas,arena,copa})[s]()}
+function over(h,dark){show(false);$('over').className=dark?'osc':'';$('over').innerHTML=h;$('over').scrollTop=0}
+function title(){n=0;over(`<h1 class="arc">MISIÓN<br><em>REYES</em><br>MAGOS</h1><div style="display:flex;gap:6px">${[0,1,2].map(k=>`<div style="width:84px">${king(k)}</div>`).join('')}</div><p>Jugador 1: Andreu</p><button class="start arc">SALTO INICIAL</button>`);$('over').querySelector('.start').onclick=()=>{S.boc();go('intro')}}
+function intro(){show(true);inv();ball=null;busy=true;$('jumbo').innerHTML='<small>PRETEMPORADA</small>Calentando…';$('hoops').innerHTML='';$('hint').textContent='';rims=[];let i=0;const f=()=>i<INTRO.length?say(...INTRO[i++],f):go('q');f()}
+function quest(){if(n>=Q.length)return go('final');const q=Q[n];show(true);inv();ball=null;busy=false;
+ $('jumbo').innerHTML=`<small>TIRO ${n+1} DE ${Q.length}</small>${q.p}`;$('hint').textContent=n?'':'Arrastra el balón o toca una canasta';
+ $('hoops').innerHTML=q.o.map((o,i)=>`<button class="tab" data-i="${i}">${o}</button>`).join('');readRims();
+ rims.forEach((r,i)=>r.e.onclick=()=>tryIt(i));say(q.k,["A ver si es verdad que has estudiado. ¡Tira!","Esta te la sabes hasta dormido.","Cálculo mental. Sin móvil, que te veo.","Piensa en el calendario del cole…","Última pista. Aquí se decide todo."][n])}
+function tryIt(i){const q=Q[n],r=rims[i];if(busy||!r||r.e.disabled||!ball||ball.on||ball.gone)return;const ok=i===q.ok;busy=true;$('hint').textContent='';
+ shoot(r,ok,()=>{if(ok){r.e.classList.add('bien');n++;inv();say(q.k,q.si,()=>go('q'))}else{r.e.classList.add('mal');r.e.disabled=true;say(q.k,q.ko[i]);busy=false}})}
+const bz=$('ball');let drag=false;
+function near(e){let b=null,d=130;for(const r of rims){if(r.e.disabled)continue;const k=Math.hypot(e.clientX-r.x,e.clientY-r.y+20);if(k<d){d=k;b=r}}return b}
+function mark(r){aim=r;rims.forEach(x=>x.e.classList.toggle('aim',x===r))}
+bz.onpointerdown=e=>{if(met)return tirar();if(busy)return;drag=true;bz.setPointerCapture(e.pointerId);S.bote()};
+bz.onpointermove=e=>{if(drag&&sc==='q')mark(near(e))};
+bz.onpointerup=()=>{if(!drag)return;drag=false;const r=aim;mark(null);if(r)tryIt(rims.indexOf(r))};
+bz.onpointercancel=()=>{drag=false;mark(null)};
+let fall=0;
+function final(){show(true);inv();ball=null;fall=0;busy=true;$('jumbo').innerHTML='<small>TIRO DECISIVO</small>¡Sobre la bocina!';$('hoops').className='uno';$('hoops').innerHTML='<button class="tab">REGALO<br>AQUÍ DENTRO</button>';readRims();rims[0].e.onclick=()=>met&&tirar();$('hint').textContent='';
+ say(2,"Tienes las cinco pistas. Queda un segundo y el regalo está en juego. Toca cuando la aguja esté en la zona verde.",medir)}
+function medir(){met={t:0,p:.02};const w=Math.min(.7,.26+fall*.14);met.a=.5-w/2;met.b=.5+w/2;$('zone').style.left=met.a*100+'%';$('zone').style.width=w*100+'%';$('meter').hidden=false;readRims();$('hint').textContent='¡Toca para tirar!'}
+$('meter').onclick=()=>met&&tirar();
+function tirar(){if(met.t<.5||!ball||ball.on||ball.gone)return;const ok=met.p>=met.a&&met.p<=met.b;met=null;$('hint').textContent='';
+ shoot(rims[0],ok,()=>{if(ok){S.boc();shake=.5;boom(W/2,H*.3,140,620);say(1,"¡¡DENTROOO!! ¡Los camellos invaden la pista!",()=>go('gift'))}else say(2,FALLO[Math.min(fall++,2)],medir)})}
+const REG=`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="22" y="82" width="156" height="108" rx="8" fill="#ff3d9a"/><rect x="12" y="58" width="176" height="36" rx="8" fill="#ff6fb5"/><path d="M86 58h28v132H86z" fill="#ffd27a"/><path d="M100 58C40 62 40 8 72 14c18 4 26 28 28 44zM100 58c60 4 60-50 28-44-18 4-26 28-28 44z" fill="none" stroke="#ffd27a" stroke-width="13"/><g fill="#f47a20" stroke="#1b0b3b" stroke-width="2.5"><circle cx="54" cy="136" r="17"/><circle cx="146" cy="136" r="17"/></g><path d="M37 136h34M54 119v34M129 136h34M146 119v34" stroke="#1b0b3b" stroke-width="2.5"/></svg>`;
+function gift(){let c=0;over(`<h1 class="arc">¡TU <em>REGALO!</em></h1><button id="gift" aria-label="Abrir el regalo">${REG}</button><p id="gt">${GIFT[0]}</p>`,1);const g=$('gift');g.onclick=()=>{c++;S.bote();const r=g.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,25*c);if(c>=3)return go('pistas');g.classList.remove('sh');void g.offsetWidth;g.classList.add('sh');$('gt').textContent=GIFT[c]}}
+const btn=(t,s)=>{const b=$('over').querySelector('.start');b.textContent=t;b.onclick=()=>go(s)};
+function pistas(){S.si();over(`<p>Dentro solo hay una nota con tus pistas…</p><div class="pis arc">${Q.slice(1).map(q=>`<span>${q.pista}</span>`).join('')}</div><p>El trébol era para despistar. Eso es en verano.<br>¿Lo tienes ya?</p><button class="start arc"></button>`,1);btn('¿DÓNDE SERÁ?','arena')}
+/* Para poner la foto y el logo: cambia ARENA y COPA por <img class="art" src="..."> */
+const ARENA=`<svg class="art" viewBox="0 0 400 230" role="img" aria-label="Dibujo del Roig Arena iluminado de noche"><rect width="400" height="230" fill="#25104f"/><g fill="#fff"><circle cx="50" cy="30" r="2"/><circle cx="120" cy="50" r="1.5"/><circle cx="330" cy="26" r="2"/><circle cx="280" cy="48" r="1.5"/></g><path d="M200 90L90 0h50zM200 90L310 0h-50z" fill="#3ff0e0" opacity=".25"/><path d="M24 112q176-70 352 0v72H24z" fill="#ff3d9a"/><path d="M24 112q176-70 352 0-176 46-352 0z" fill="#ffd27a"/><g stroke="#fff5fb" stroke-width="7">${Array.from({length:21},(_,i)=>`<path d="M${36+i*16.4} ${120+Math.sin(i/20*PI)*16}V184"/>`).join('')}</g><rect y="184" width="400" height="46" fill="#1b0b3b"/><text x="200" y="215" text-anchor="middle" fill="#fff" font-size="21" font-family="Bungee,sans-serif">ROIG ARENA</text></svg>`;
+const COPA=`<svg class="art" style="width:46%;border:0" viewBox="0 0 200 200" role="img" aria-label="Dibujo de una copa"><g fill="none" stroke="#ffd27a" stroke-width="12"><path d="M50 40C0 36 8 104 66 104M150 40c50-4 42 64-16 64"/></g><path d="M44 22h112v44c0 74-112 74-112 0z" fill="#ffd27a"/><path d="M58 32h14v36q0 20 12 32-26-10-26-36z" fill="#fff" opacity=".6"/><path d="M90 118h20v34H90zM62 150h76v14H62zM50 164h100v22H50z" fill="#ff9a5a"/></svg>`;
+function arena(){S.si();boom(W/2,H*.3,90);over(`<h1 class="arc">¡NOS VEMOS<br>EN <em>VALENCIA!</em></h1>${ARENA}<p>Tienes sitio en la grada. ¿Para ver qué?</p><button class="start arc"></button>`,1);btn('¡DÍMELO YA!','copa')}
+function copa(){S.win();[0,500,1000,1600].forEach(d=>setTimeout(()=>sc==='copa'&&boom(W*(.2+R()*.6),H*(.15+R()*.3),80,520),d));
+ over(`${COPA}<h1 class="arc">¡COPA <em>DEL REY!</em></h1><div class="tk"><span class="arc">ABONO · ANDREU</span><b class="arc">18–21 FEBRERO 2027</b>Roig Arena, Valencia</div><p>Por tu esfuerzo de este año.<br>Melchor, Gaspar y Baltasar</p><button class="start arc"></button>`,1);btn('OTRA PARTIDA','title')}
+/* ---------- Arranque ---------- */
+addEventListener('resize',()=>{size();readRims()});document.fonts?.ready.then(readRims);
+function boot(d){size();n=Math.min(Q.length,d?.n|0);go(d?.sc||'title');requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({sc,n}));hot?.ready?hot.ready(boot):boot(hot?.data);
+</script></body></html>
