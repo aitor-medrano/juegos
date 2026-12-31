@@ -30,11 +30,9 @@ a{color:#4fd3e8}
 .tabs button{padding:8px 4px}
 .tabs [aria-selected=true]{background:var(--cian);border-color:var(--cian);color:#04161b}
 .aviso{display:flex;gap:14px;padding:16px;border:1px solid var(--linea);border-left:5px solid var(--oro);border-radius:14px;background:linear-gradient(135deg,var(--tinte),#26301f80)}
-.aviso h2{color:var(--oro);margin-bottom:4px}.aviso p{margin:0}.aviso>div{flex:1}.aviso button{flex:none;width:44px;padding:0;margin:-6px -6px 0 0;align-self:flex-start;background:none;border-color:transparent}
+.aviso h2{color:var(--oro);margin-bottom:4px}.aviso p{margin:0}.aviso .nota{margin-top:8px;font-size:14px;line-height:1.4;color:var(--suave)}.aviso>div{flex:1}.aviso button{flex:none;width:44px;padding:0;margin:-6px -6px 0 0;align-self:flex-start;background:none;border-color:transparent}
 .aviso i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--oro);color:#111;display:grid;place-items:center;font:italic 700 18px Georgia,serif}
-.datos{display:flex;gap:14px;align-items:center;justify-content:space-between}
-.datos p{margin:0;font-size:14px;line-height:1.35;color:var(--suave);border-left:3px solid var(--cian);padding-left:10px}
-.datos button{flex:none;max-width:45%}
+.copia{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .panel{border:1px solid var(--linea);background:var(--panel);border-radius:16px;padding:18px;display:grid;gap:14px}
 .alta{display:grid;grid-template-columns:96px 1fr;gap:14px}
 .alta label,legend{font-weight:600;display:block;margin-bottom:5px}
@@ -99,11 +97,7 @@ dialog::backdrop{background:#000b}
     <button role="tab" data-cat="peliculas">Películas</button>
     <button role="tab" data-cat="series">Series</button>
   </div>
-  <section class="aviso" id="aviso"><i aria-hidden="true">i</i><div><h2>Antes de empezar, léete esto</h2><p id="ayuda"></p></div><button id="cierraaviso" aria-label="Cerrar las instrucciones" title="Cerrar">✕</button></section>
-  <div class="datos">
-    <p>Tus tres listas se guardan solo en este navegador durante 30 días desde el último cambio. Puedes borrarlas cuando quieras.</p>
-    <button id="borrar">Borrar todos mis datos</button>
-  </div>
+  <section class="aviso" id="aviso"><i aria-hidden="true">i</i><div><h2>Antes de empezar, léete esto</h2><p id="ayuda"></p><p class="nota">Tus tres listas se guardan solo en este navegador durante 30 días desde el último cambio. Puedes exportarlas o borrarlas cuando quieras desde «Mis datos», al pie de la página.</p></div><button id="cierraaviso" aria-label="Cerrar las instrucciones" title="Cerrar">✕</button></section>
   <section class="panel" aria-label="Tu lista">
     <div class="alta">
       <div><label for="anio">Año</label><select id="anio"></select></div>
@@ -122,7 +116,7 @@ dialog::backdrop{background:#000b}
     <div id="previas"></div>
     <div class="fin"><button id="compartir" hidden>Compartir</button><button class="pri" id="descargar">Descargar imagen</button></div>
   </section>
-  <footer><button id="veraviso" hidden>Ver instrucciones</button> <button id="creditos">Créditos de las imágenes</button><div id="pie"></div></footer>
+  <footer><button id="veraviso" hidden>Ver instrucciones</button> <button id="versegura">Mis datos: exportar, importar o borrar</button> <button id="creditos">Créditos de las imágenes</button><div id="pie"></div></footer>
 </main>
 
 <dialog id="elige" aria-labelledby="et"><div class="dlg">
@@ -130,6 +124,17 @@ dialog::backdrop{background:#000b}
   <form id="ef"><input id="eq" aria-label="Buscar por otro título" enterkeyhint="search"><button>Buscar</button></form>
   <div class="reja" id="reja"></div>
   <div class="manual"><button id="subir">Subir mi propia imagen</button><button id="sinportada">Usar sin portada</button><input type="file" id="fichero" accept="image/*" hidden></div>
+</div></dialog>
+<dialog id="seg" aria-labelledby="st"><div class="dlg">
+  <div class="cab"><h2 id="st">Mis datos</h2><button data-cierra aria-label="Cerrar">✕</button></div>
+  <p>Tus listas se guardan solo en este navegador durante 30 días desde el último cambio. Expórtalas a un archivo para tener una copia o llevarlas a otro navegador.</p>
+  <div class="copia"><button id="exportar">Exportar mis listas</button><button id="importar">Importar listas</button><input type="file" id="copia" accept=".json,application/json" hidden></div>
+  <button id="borrar">Borrar todos mis datos</button>
+</div></dialog>
+<dialog id="imp" aria-labelledby="it"><div class="dlg">
+  <div class="cab"><div><h2 id="it">Importar listas</h2><p id="ip"></p></div><button data-cierra aria-label="Cerrar">✕</button></div>
+  <p>Ya tienes títulos guardados en este navegador. ¿Qué quieres hacer con ellos?</p>
+  <div class="manual"><button id="junta">Conservarlos y añadir los nuevos al final</button><button id="sustituye">Sustituirlos por la copia</button></div>
 </div></dialog>
 <dialog id="cred" aria-labelledby="ct"><div class="dlg">
   <div class="cab"><h2 id="ct">Créditos de las imágenes</h2><button data-cierra aria-label="Cerrar">✕</button></div>
@@ -280,7 +285,7 @@ function pinta() {
   $('lq').textContent = 'Añade ' + C().un; $('q').placeholder = 'Escribe el título de ' + C().un;
   $('vacia').textContent = `Tu lista está vacía. Añade ${C().nuevo}: será tu número 1.`;
   $('vacia').hidden = !!lista().length; $('anio').value = S.anio;
-  $('borrar').disabled = !Object.values(S.listas).some(l => l.length); $('borrar').textContent = 'Borrar todos mis datos';
+  $('borrar').disabled = $('exportar').disabled = !Object.values(S.listas).some(l => l.length); $('borrar').textContent = 'Borrar todos mis datos';
   $('temas').replaceChildren(...C().temas.map((t, i) => { const p = crea('i'); p.style.background = t[1]; p.style.borderColor = t[3]; return crea('label', {}, crea('input', {type:'radio', name:'tema', checked:S.tema[S.cat] === i, onchange() { S.tema[S.cat] = i; guarda(); render(); }}), p, t[0]); }));
   $('formatos').replaceChildren(...Object.entries(FORMATOS).map(([k, f]) => crea('label', {}, crea('input', {type:'radio', name:'formato', checked:S.formato === k, onchange() { S.formato = k; guarda(); render(); }}), f[0])));
   pintaLista(); render();
@@ -295,7 +300,7 @@ function pintaLista() {
       crea('div', {className:'acc'}, btn('↑', 'Subir', () => mueve(i, i - 1), !i), btn('↓', 'Bajar', () => mueve(i, i + 1), i === n - 1), btn('⇄', 'Cambiar', () => abre(r.titulo, i)), btn('✕', 'Quitar', () => { L.splice(i, 1); cambia(); avisa(`Has quitado ${r.titulo}.`, 'Deshacer', () => { L.splice(i, 0, r); cambia(); }); })));
   }));
 }
-function cambia() { guarda(); $('vacia').hidden = !!lista().length; $('borrar').disabled = !Object.values(S.listas).some(l => l.length); pintaLista(); render(); }
+function cambia() { guarda(); $('vacia').hidden = !!lista().length; $('borrar').disabled = $('exportar').disabled = !Object.values(S.listas).some(l => l.length); pintaLista(); render(); }
 function mueve(a, b) { const L = lista(); L.splice(b, 0, L.splice(a, 1)[0]); cambia(); }
 function pon(r, i = -1, auto = false) {
   const {titulo, anio, img, mini, fuente, url} = r, e = {titulo, anio, img, mini, fuente, url}, L = lista();
@@ -475,8 +480,47 @@ const irA = c => { S.cat = c; guarda(); vaciaQ(); pinta(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { try { history.replaceState(null, '', '#' + b.dataset.cat); } catch {} irA(b.dataset.cat); });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (CATS[h]) irA(h); });
 $('borrar').onclick = () => {
-  if ($('borrar').textContent.startsWith('¿')) { const c = S.cat; S = {...nuevo(), cat:c}; pinta(); try { localStorage.removeItem(CLAVE); } catch {} avisa('Se han borrado tus tres listas.'); }
+  if ($('borrar').textContent.startsWith('¿')) { const c = S.cat; S = {...nuevo(), cat:c}; pinta(); try { localStorage.removeItem(CLAVE); } catch {} $('seg').close(); avisa('Se han borrado tus tres listas.'); }
   else { $('borrar').textContent = '¿Seguro? Borrar las tres'; setTimeout(() => $('borrar').textContent = 'Borrar todos mis datos', 5000); }
+};
+/* ===== COPIA DE SEGURIDAD ===== */
+$('versegura').onclick = () => $('seg').showModal();
+$('exportar').onclick = () => {
+  $('seg').close();
+  const d = new Date(), f = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  const u = URL.createObjectURL(new Blob([JSON.stringify({tipo:CLAVE, version:1, fecha:f, ...S}, null, 2)], {type:'application/json'}));
+  const a = crea('a', {href:u, download:`mis-tops-${f}.json`}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+  avisa('Copia descargada.');
+};
+// Solo se acepta lo que esta página entiende: nada del archivo se usa sin comprobar
+function leeCopia(txt) {
+  const j = JSON.parse(txt); if (j?.tipo !== CLAVE || !j.listas) throw Error('formato');
+  const web = v => typeof v === 'string' && /^https:\/\//i.test(v) ? v : '', img = v => typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(v) ? v : web(v);
+  const N = nuevo(); if (CATS[j.cat]) N.cat = j.cat; if (j.anio >= 1980 && j.anio <= hoy.getFullYear() + 1) N.anio = Math.trunc(j.anio); if (Object.hasOwn(FORMATOS, j.formato)) N.formato = j.formato;
+  for (const c in CATS) {
+    if (CATS[c].temas[j.tema?.[c]]) N.tema[c] = +j.tema[c];
+    N.listas[c] = (Array.isArray(j.listas[c]) ? j.listas[c] : []).filter(r => r && typeof r.titulo === 'string' && r.titulo.trim()).slice(0, 500)
+      .map(r => ({titulo:r.titulo.trim().slice(0, 200), anio:/^\d{4}$/.test(r.anio) ? String(r.anio) : '', img:img(r.img), mini:web(r.mini), fuente:String(r.fuente || '').slice(0, 40), url:web(r.url)}));
+  }
+  return N;
+}
+const cuenta = L => Object.values(L).reduce((n, l) => n + l.length, 0), titulos = n => n === 1 ? '1 título' : `${n} títulos`;
+let copia = null;
+function aplica(N, txt) { const antes = JSON.stringify(S); S = N; guarda(); vaciaQ(); pinta(); avisa(txt, 'Deshacer', () => { S = JSON.parse(antes); guarda(); pinta(); }); }
+$('importar').onclick = () => $('copia').click();
+$('copia').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; $('seg').close();
+  try { copia = leeCopia(await f.text()); } catch { return avisa('Ese archivo no es una copia de esta página. Elige el .json que descargaste con «Exportar mis listas».'); }
+  const n = cuenta(copia.listas); if (!n) return avisa('Esa copia no tiene ningún título.');
+  if (!cuenta(S.listas)) return aplica(copia, `Importado: ${titulos(n)}.`);
+  $('ip').textContent = `La copia tiene ${titulos(n)}: ` + [['videojuegos', 'videojuegos'], ['peliculas', 'películas'], ['series', 'series']].map(([c, t]) => `${copia.listas[c].length} de ${t}`).join(', ') + '.';
+  $('imp').showModal();
+};
+$('sustituye').onclick = () => { $('imp').close(); aplica(copia, `Importado: ${titulos(cuenta(copia.listas))}.`); };
+$('junta').onclick = () => {
+  $('imp').close(); const N = JSON.parse(JSON.stringify(S)); let n = 0;
+  for (const c in CATS) for (const r of copia.listas[c]) if (!N.listas[c].some(x => r.url ? x.url === r.url : norm(x.titulo) === norm(r.titulo))) { N.listas[c].push(r); n++; }
+  n ? aplica(N, `Añadido: ${titulos(n)}.`) : avisa('Ya tenías todos los títulos de esa copia.');
 };
 $('creditos').onclick = () => {
   const L = Object.values(S.listas).flat().filter(r => r.fuente);
