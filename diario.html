@@ -88,6 +88,9 @@ dialog::backdrop{background:#000b}
  .reja{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
 }
 /* ----- propio del diario ----- */
+#lista .cov{position:relative}#lista .cov::after{content:"Cambiar";position:absolute;inset:auto 0 0;background:#000b;color:#fff;font-size:11px;line-height:18px;font-weight:600}
+#alts{display:grid;gap:12px}#otro{border-top:1px solid var(--linea);padding-top:14px}
+.reja [aria-pressed=true]{border:2px solid var(--oro)}
 #tcat button{font-size:clamp(13px,3.7vw,16px);padding:8px 2px}.reja .tipo{font-size:12px;padding:1px 7px}
 :root{--tinte:#123f63;--videojuegos:#35c8e0;--peliculas:#ffad33;--series:#c79bff}
 .tabs.dos{grid-template-columns:1fr 1fr}
@@ -105,6 +108,8 @@ dialog::backdrop{background:#000b}
 .estrellas{display:inline-flex}
 .estrellas button{border:0;background:none;padding:0;width:34px;min-height:40px;font-size:23px;line-height:1;color:#4a6570}
 .estrellas button.si{color:var(--oro)}
+.estrellas button.media{color:transparent;background:linear-gradient(90deg,var(--oro) 50%,#4a6570 50%);-webkit-background-clip:text;background-clip:text}
+.estrellas span{align-self:center;margin-left:6px;font-size:14px;font-weight:600;color:var(--suave)}
 #lista .acc select{width:84px;height:44px;padding:0 6px;font-size:14px}
 .copiaaviso{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--suave);border-left:3px solid var(--oro);padding-left:10px}
 .copiaaviso p{margin:0}.copiaaviso button{flex:none}
@@ -134,7 +139,7 @@ dialog::backdrop{background:#000b}
 <main>
   <header><img id="logo" alt="" hidden><h1 id="titulo"></h1></header>
   <div class="tabs dos" role="tablist" aria-label="Vista"><button role="tab" data-vista="mes">Mes a mes</button><button role="tab" data-vista="anio">Mi año y mi top</button></div>
-  <section class="aviso" id="aviso"><i aria-hidden="true">i</i><div><h2>Cómo funciona</h2><p>Anota cada mes los videojuegos, las películas y las series que disfrutes, todo junto, y ponles estrellas. A final de año, en «Mi año y mi top», salen ordenados por tu nota para crear el top de cada categoría.</p>
+  <section class="aviso" id="aviso"><i aria-hidden="true">i</i><div><h2>Cómo funciona</h2><p>Anota cada mes los videojuegos, las películas y las series que disfrutes, todo junto, y ponles estrellas, también medias (con ratón, la mitad izquierda; con el dedo, toca dos veces). A final de año, en «Mi año y mi top», salen ordenados por tu nota para crear el top de cada categoría.</p>
     <p class="nota">Tu diario se guarda solo en este navegador. No caduca, pero algunos navegadores, como Safari, pueden borrarlo si pasas días sin entrar: exporta una copia de vez en cuando desde «Mis datos», al pie.</p></div><button id="cierraaviso" aria-label="Cerrar las instrucciones" title="Cerrar">✕</button></section>
 
   <section class="panel" aria-label="Periodo">
@@ -177,10 +182,12 @@ dialog::backdrop{background:#000b}
 </main>
 
 <dialog id="elige" aria-labelledby="et"><div class="dlg">
-  <div class="cab"><div><h2 id="et"></h2><p id="ep" role="status"></p></div><button data-cierra aria-label="Cerrar">✕</button></div>
+  <div class="cab"><div><h2 id="et"></h2></div><button data-cierra aria-label="Cerrar">✕</button></div>
+  <div id="alts" hidden><div class="reja" id="rejalt"></div><h2 id="otro">¿Era otro título?</h2></div>
   <form id="ef"><input id="eq" aria-label="Buscar por otro título" enterkeyhint="search"><button>Buscar</button></form>
+  <p id="ep" role="status"></p>
   <div class="reja" id="reja"></div>
-  <p>¿No aparece? Añádelo a mano:</p>
+  <p>¿No está la que buscas? Ponla a mano:</p>
   <div class="manual" style="border:0;padding:0"><select id="etipo" aria-label="Qué es"></select><button id="subir">Subir mi propia imagen</button><button id="sinportada">Usar sin portada</button><input type="file" id="fichero" accept="image/*" hidden></div>
 </div></dialog>
 <dialog id="seg" aria-labelledby="st"><div class="dlg">
@@ -319,6 +326,26 @@ async function busca3(q) {
   return r.flatMap(x => x.value || []).sort((a, b) => b.p - a.p).filter(x => !vistos.has(x.url) && vistos.add(x.url)).slice(0, 30);
 }
 
+/* ===== OTRAS PORTADAS DEL MISMO TÍTULO ===== */
+// Series: todos los carteles de TVmaze. Resto: la portada que usa la Wikipedia de cada idioma
+const IDIOMAS = ['en', 'es', 'pt', 'fr', 'it', 'de', 'ca', 'ru', 'uk', 'tr', 'zh', 'ja', 'ko', 'vi', 'id', 'th', 'ar', 'fa', 'he'];
+async function otrasPortadas(r) {
+  const out = [], mete = (img, mini, w, h) => { if (img && !out.some(x => x.img === img)) out.push({img, mini, w, h}); };
+  let m;
+  if (m = /tvmaze\.com\/shows\/(\d+)/.exec(r.url)) {
+    const l = (await pide(`https://api.tvmaze.com/shows/${m[1]}/images`)).filter(x => x.type === 'poster').sort((a, b) => b.main - a.main);
+    for (const {resolutions:{original:o, medium:d}} of l) mete(o.url, d?.url, o.width, o.height);
+  } else if (m = /^https:\/\/(\w+)\.wikipedia\.org\/wiki\/(.+)$/.exec(r.url)) {
+    const api = (lang, p) => pide(`https://${lang}.wikipedia.org/w/api.php?` + new URLSearchParams({action:'query', format:'json', formatversion:2, redirects:1, origin:'*', ...p})).then(j => j.query?.pages || []);
+    const tit = decodeURIComponent(m[2]).replace(/_/g, ' '), pag = (await api(m[1], {titles:tit, prop:'langlinks', lllimit:500}))[0];
+    const enl = new Map([[m[1], tit], ...(pag?.langlinks || []).map(l => [l.lang, l.title])]);
+    const res = await Promise.allSettled(IDIOMAS.filter(l => enl.has(l)).map(l => api(l, {titles:enl.get(l), prop:'pageimages', piprop:'original', pilicense:'any'})));
+    for (const {value:[p] = []} of res) { const o = p?.original; if (o && foto(p) && o.width / o.height < 1.1) mete(foto(p), '', o.width, o.height); }   // fuera logotipos y fotogramas
+    out.sort((x, y) => y.w * y.h - x.w * x.h);   // las más nítidas, primero
+  }
+  return out.slice(0, 40);
+}
+
 /* ===== ESTADO ===== */
 const CLAVE = 'diario-digital', CLAVE_TOP = 'top-del-anio', hoy = new Date();
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -334,6 +361,7 @@ const lista = () => S.meses[clave()] ||= [];
 const todo = () => Object.values(S.meses).flat();
 const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch { avisa('No queda espacio en el navegador. Exporta una copia desde «Mis datos» y quita alguna imagen propia.'); } };
 const cambia = () => { S.cambios++; guarda(); pinta(); };
+const coma = n => String(n).replace('.', ','), pintaNota = n => '★'.repeat(Math.floor(n)) + (n % 1 ? '½' : '');
 const mayus = t => t[0].toUpperCase() + t.slice(1), cuantos = (n, t) => `${n} ${PLURAL[t][n === 1 ? 0 : 1]}`, titulos = n => n === 1 ? '1 título' : `${n} títulos`;
 const mismo = (a, b) => a.tipo === b.tipo && (a.url && b.url ? a.url === b.url : norm(a.titulo) === norm(b.titulo));
 let tToast;
@@ -372,7 +400,16 @@ function pintaMes() {
     const btn = (t, et, fn, off) => { const b = crea('button', {textContent:t, onclick:fn, disabled:!!off, title:et}); b.setAttribute('aria-label', `${et}: ${r.titulo}`); return b; };
     const cov = crea('button', {className:'cov', title:'Cambiar portada', onclick:() => abre(r.titulo, r)}, imagen(r)); cov.setAttribute('aria-label', 'Cambiar portada de ' + r.titulo);
     const tit = crea('input', {value:r.titulo, title:'Toca para cambiar el título', onchange() { r.titulo = this.value.trim() || r.titulo; cambia(); }}); tit.setAttribute('aria-label', 'Título de ' + r.titulo);
-    const est = crea('div', {className:'estrellas'}, ...[1, 2, 3, 4, 5].map(k => { const b = crea('button', {textContent:'★', className:k <= (r.nota || 0) ? 'si' : '', onclick() { r.nota = r.nota === k ? 0 : k; cambia(); document.querySelector(`#lista li:nth-child(${i + 1}) .estrellas button:nth-child(${k})`)?.focus({preventScroll:true}); }}); b.setAttribute('aria-label', `${k} de 5 a ${r.titulo}`); b.setAttribute('aria-pressed', r.nota === k); return b; }));
+    const nota = r.nota || 0;
+    const est = crea('div', {className:'estrellas'}, ...[1, 2, 3, 4, 5].map(k => {
+      const b = crea('button', {textContent:'★', className:k <= nota ? 'si' : k - .5 === nota ? 'media' : '', title:`${k} o ${coma(k - .5)} estrellas`, onclick(e) {
+        // Con ratón, cada mitad de la estrella vale medio punto. Con el dedo o el teclado: entera, media y ninguna
+        const c = this.getBoundingClientRect(), v = e.pointerType === 'mouse' ? (e.clientX < c.left + c.width / 2 ? k - .5 : k) : nota === k ? k - .5 : k;
+        r.nota = nota === v || e.pointerType !== 'mouse' && nota === k - .5 ? 0 : v; cambia();
+        document.querySelector(`#lista li:nth-child(${i + 1}) .estrellas button:nth-child(${k})`)?.focus({preventScroll:true});
+      }});
+      b.setAttribute('aria-label', `Estrella ${k} de 5 a ${r.titulo}. Nota actual: ${nota ? coma(nota) : 'sin nota'}`); return b;
+    }), nota ? crea('span', {textContent:coma(nota)}) : null);
     const mes = crea('select', {title:'Pasar a otro mes', onchange() { const d = S.meses[clave(+this.value)] ||= []; if (d.some(x => mismo(x, r))) { this.value = V.mes; return avisa(`${r.titulo} ya está en ${MESES[+this.value]}.`); } const a = +this.value; L.splice(i, 1); d.push(r); cambia(); avisa(`${r.titulo} ha pasado a ${MESES[a]}.`); }}, ...MESES.map((m, j) => crea('option', {value:j, textContent:mayus(m.slice(0, 3)), selected:j === V.mes}))); mes.setAttribute('aria-label', 'Mes de ' + r.titulo);
     return crea('li', {}, cov, crea('div', {className:'tit'}, tit, crea('div', {className:'meta'}, pastilla(r.tipo), crea('small', {textContent:r.anio || ''}), est)),
       crea('div', {className:'acc'}, mes, btn('↑', 'Subir', () => { L.splice(i - 1, 0, L.splice(i, 1)[0]); cambia(); }, !i), btn('↓', 'Bajar', () => { L.splice(i + 1, 0, L.splice(i, 1)[0]); cambia(); }, i === n - 1),
@@ -388,7 +425,7 @@ function pon(r, viejo, auto) {
   const e = {tipo:r.tipo, titulo:r.titulo, anio:r.anio || '', img:r.img || '', mini:r.mini, fuente:r.fuente || '', url:r.url || '', nota:viejo?.nota || 0}, L = lista(), i = L.indexOf(viejo);
   if (L.some((x, j) => j !== i && mismo(x, e))) return avisa(`${e.titulo} ya está en ${MESES[V.mes]}.`);
   i < 0 ? L.push(e) : L[i] = e; cambia();
-  if (auto) avisa(`Añadido: ${e.titulo} (${[NOMBRE[e.tipo].toLowerCase(), e.anio].filter(Boolean).join(', ')})`, '¿No es? Cambiar', () => abre(e.titulo, e));
+  if (auto) avisa(`Añadido: ${e.titulo} (${[NOMBRE[e.tipo].toLowerCase(), e.anio].filter(Boolean).join(', ')})`, '¿No es? Cambiar', () => abre(e.titulo, e, null, true));
 }
 const detalle = x => [x.anio, x.otro].filter(Boolean).join(' · ');
 let turno = 0, temp, sugs = [], act = -1;
@@ -426,10 +463,21 @@ async function decide(q) {
   ex.length === 1 ? pon(ex[0], null, true) : abre(q, null, r);
 }
 let destino = null, turnoE = 0;
-function abre(q, viejo = null, r) {
-  destino = viejo; $('eq').value = q; $('et').textContent = viejo ? 'Elige la portada' : `¿Cuál es «${q}»?`;
+function abre(q, viejo = null, r, corrige) {
+  alternativas(corrige ? null : viejo);
+  destino = viejo; $('eq').value = q; $('et').textContent = corrige ? '¿Cuál es?' : viejo ? `Portada de «${viejo.titulo}»` : `¿Cuál es «${q}»?`;
   $('etipo').value = viejo?.tipo || (filtro === 'todo' ? 'videojuegos' : filtro);
   if (!$('elige').open) $('elige').showModal(); opciones(q, r);
+}
+let turnoA = 0;
+async function alternativas(v) {
+  const yo = ++turnoA; $('alts').hidden = !v?.url; $('rejalt').replaceChildren(); if (!v?.url) return;
+  const nota = t => $('rejalt').replaceChildren(crea('p', {textContent:t, style:'grid-column:1/-1'})); nota('Buscando otras portadas…');
+  let l; try { l = await otrasPortadas(v); } catch { if (yo === turnoA) nota('No se han podido buscar otras portadas. Comprueba la conexión.'); return; }
+  if (yo !== turnoA) return;
+  if (v.img && !l.some(x => x.img === v.img)) l.unshift({img:v.img, mini:v.mini});
+  if (l.length < 2) nota('No hay más portadas de este título. Puedes subir la tuya más abajo.');
+  else $('rejalt').replaceChildren(...l.map(x => { const b = crea('button', {onclick() { $('elige').close(); v.img = x.img; v.mini = x.mini; if (v.fuente === 'Imagen propia' && !x.img.startsWith('data:')) v.fuente = v.url.includes('tvmaze') ? 'TVmaze' : 'Wikipedia'; cambia(); }}, imagen(x), crea('small', {textContent:x.img === v.img ? 'La que tienes' : `${x.w} × ${x.h}`})); b.setAttribute('aria-pressed', x.img === v.img); return b; }));
 }
 async function opciones(q, r) {
   const yo = ++turnoE; $('ep').textContent = 'Buscando portadas…'; $('reja').replaceChildren();
@@ -439,7 +487,7 @@ async function opciones(q, r) {
   $('reja').replaceChildren(...r.map(x => crea('button', {onclick() { $('elige').close(); pon(x, destino); }}, imagen(x), crea('span', {textContent:x.titulo}), crea('span', {}, pastilla(x.tipo)), crea('small', {textContent:detalle(x)}))));
 }
 $('ef').onsubmit = e => { e.preventDefault(); const q = $('eq').value.trim(); if (q) { if (!destino) $('et').textContent = `¿Cuál es «${q}»?`; opciones(q); } };
-const propio = img => { const t = $('eq').value.trim() || destino?.titulo; if (!t) return $('eq').focus(); $('elige').close(); pon({tipo:$('etipo').value, titulo:t, anio:destino?.anio, img, fuente:img ? 'Imagen propia' : ''}, destino); };
+const propio = img => { const t = $('eq').value.trim() || destino?.titulo; if (!t) return $('eq').focus(); $('elige').close(); pon({tipo:$('etipo').value, titulo:t, anio:destino?.anio, img, fuente:img ? 'Imagen propia' : '', url:destino && destino.tipo === $('etipo').value ? destino.url : ''}, destino); };
 $('sinportada').onclick = () => propio('');
 $('subir').onclick = () => $('fichero').click();
 $('fichero').onchange = async e => {
@@ -467,7 +515,7 @@ function pintaAnio() {
   $('tcat').replaceChildren(...Object.keys(CATS).map(c => { const b = crea('button', {textContent:mayus(PLURAL[c][1]), onclick() { V.cat = c; pintaAnio(); }}); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', c === V.cat); return b; }));
   const C = candidatos(V.cat), E = elegidos();
   $('tp').textContent = C.length ? 'Ordenados por tus estrellas. Marca los que quieras llevar; el orden final lo ajustas en la página del top.' : `No has anotado ${PLURAL[V.cat][1]} en ${V.anio}.`;
-  $('cands').replaceChildren(...C.map(x => crea('li', {}, crea('label', {}, crea('input', {type:'checkbox', checked:E.includes(x) || E.some(y => idC(y) === idC(x)), onchange() { const k = idC(x); this.checked ? (dentro.add(k), fuera.delete(k)) : (fuera.add(k), dentro.delete(k)); boton(); }}), imagen(x.r), crea('span', {}, crea('b', {textContent:x.r.titulo}), crea('small', {textContent:x.meses.map(m => MESES[m]).join(', ')})), crea('i', {textContent:x.nota ? '★'.repeat(x.nota) : ''})))));
+  $('cands').replaceChildren(...C.map(x => crea('li', {}, crea('label', {}, crea('input', {type:'checkbox', checked:E.includes(x) || E.some(y => idC(y) === idC(x)), onchange() { const k = idC(x); this.checked ? (dentro.add(k), fuera.delete(k)) : (fuera.add(k), dentro.delete(k)); boton(); }}), imagen(x.r), crea('span', {}, crea('b', {textContent:x.r.titulo}), crea('small', {textContent:x.meses.map(m => MESES[m]).join(', ')})), crea('i', {textContent:pintaNota(x.nota)})))));
   boton();
 }
 function boton() { const n = elegidos().length; $('crear').disabled = !n; $('crear').textContent = n ? `Crear mi top con ${n === 1 ? '1 título' : n + ' títulos'}` : 'Crear mi top'; }
@@ -538,7 +586,7 @@ function icono(x, t, cx, cy, r) {     // mando, claqueta y televisor
 const COLOR = {videojuegos:'#35c8e0', peliculas:'#ffad33', series:'#c79bff'};
 function insignia(x, r, X, Y, w, h) {
   const R = Math.max(17, w * .1); icono(x, r.tipo, X + R * .6, Y + R * .6, R);
-  if (r.nota) { const f = Math.max(15, w * .115), a = f * 1.05 * r.nota; x.fillStyle = '#000b'; x.beginPath(); x.roundRect(X + (w - a) / 2 - f * .4, Y + h - f * 1.75, a + f * .8, f * 1.4, f * .7); x.fill(); x.fillStyle = '#ffd200'; x.font = `${f}px Montserrat,system-ui,sans-serif`; for (let k = 0; k < r.nota; k++) estrella(x, X + (w - a) / 2 + f * 1.05 * (k + .5), Y + h - f * 1.03, f * .48); }
+  if (r.nota) { const n = Math.ceil(r.nota), f = Math.max(15, w * .115), a = f * 1.05 * n; x.fillStyle = '#000b'; x.beginPath(); x.roundRect(X + (w - a) / 2 - f * .4, Y + h - f * 1.75, a + f * .8, f * 1.4, f * .7); x.fill(); for (let k = 0; k < n; k++) { const cx = X + (w - a) / 2 + f * 1.05 * (k + .5), cy = Y + h - f * 1.03, R = f * .48; x.fillStyle = k + 1 > r.nota ? '#6b7a80' : '#ffd200'; estrella(x, cx, cy, R); if (k + 1 > r.nota) { x.save(); x.beginPath(); x.rect(cx - R, cy - R, R, R * 2); x.clip(); x.fillStyle = '#ffd200'; estrella(x, cx, cy, R); x.restore(); } } }
 }
 function estrella(x, cx, cy, R) { x.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? R * .42 : R; x.lineTo(cx + q * Math.cos(a), cy + q * Math.sin(a)); } x.fill(); }
 
@@ -575,7 +623,7 @@ const baja = (u, n) => { const a = crea('a', {href:u, download:n}); document.bod
 $('descargar').onclick = () => urls.forEach((u, i) => setTimeout(() => baja(u, nombre(i)), i * 400));
 // Texto en Markdown, agrupado por tipo, para acompañar la imagen en el blog
 $('copiar').onclick = async () => {
-  const L = delMes(), txt = [`## ${mayus(MESES[V.mes])} de ${V.anio}`, ...Object.keys(CATS).filter(c => L.some(r => r.tipo === c)).map(c => `### ${mayus(PLURAL[c][1])}\n\n` + L.filter(r => r.tipo === c).map(r => `- ${r.titulo}${r.anio ? ` (${r.anio})` : ''}${r.nota ? ' ' + '★'.repeat(r.nota) + '☆'.repeat(5 - r.nota) : ''}`).join('\n'))].join('\n\n') + '\n';
+  const L = delMes(), txt = [`## ${mayus(MESES[V.mes])} de ${V.anio}`, ...Object.keys(CATS).filter(c => L.some(r => r.tipo === c)).map(c => `### ${mayus(PLURAL[c][1])}\n\n` + L.filter(r => r.tipo === c).map(r => `- ${r.titulo}${r.anio ? ` (${r.anio})` : ''}${r.nota ? ' ' + pintaNota(r.nota) + '☆'.repeat(5 - Math.ceil(r.nota)) : ''}`).join('\n'))].join('\n\n') + '\n';
   try { await navigator.clipboard.writeText(txt); } catch { const t = crea('textarea', {value:txt}); document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); if (!ok) return avisa('El navegador no me deja copiar el texto.'); }
   avisa('Texto copiado. Pégalo en tu entrada.');
 };
@@ -595,7 +643,7 @@ function leeCopia(txt) {
   const N = nuevo(); if (TEMAS[j.tema]) N.tema = +j.tema; if (Object.hasOwn(FORMATOS, j.formato)) N.formato = j.formato;
   for (const [k, l] of Object.entries(j.meses)) if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k) && Array.isArray(l))
     N.meses[k] = l.filter(r => r && Object.hasOwn(CATS, r.tipo) && typeof r.titulo === 'string' && r.titulo.trim()).slice(0, 500)
-      .map(r => ({tipo:r.tipo, titulo:r.titulo.trim().slice(0, 200), anio:/^\d{4}$/.test(r.anio) ? String(r.anio) : '', img:img(r.img), mini:web(r.mini), fuente:String(r.fuente || '').slice(0, 40), url:web(r.url), nota:Math.min(5, Math.max(0, Math.round(+r.nota) || 0))}));
+      .map(r => ({tipo:r.tipo, titulo:r.titulo.trim().slice(0, 200), anio:/^\d{4}$/.test(r.anio) ? String(r.anio) : '', img:img(r.img), mini:web(r.mini), fuente:String(r.fuente || '').slice(0, 40), url:web(r.url), nota:Math.min(5, Math.max(0, Math.round(r.nota * 2) / 2 || 0))}));
   return N;
 }
 const cuenta = D => Object.values(D.meses).reduce((n, l) => n + l.length, 0);
@@ -625,14 +673,14 @@ $('etipo').append(...Object.keys(CATS).map(c => crea('option', {value:c, textCon
 document.querySelectorAll('[data-vista]').forEach(b => b.onclick = () => { V.vista = b.dataset.vista; vaciaQ(); pinta(); });
 document.querySelectorAll('[data-cierra]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
-$('elige').addEventListener('close', () => turnoE++);
+$('elige').addEventListener('close', () => { turnoE++; turnoA++; });
 const verAviso = si => { $('aviso').hidden = !si; $('veraviso').hidden = si; try { si ? localStorage.removeItem(CLAVE + '-aviso') : localStorage.setItem(CLAVE + '-aviso', '1'); } catch {} };
 $('cierraaviso').onclick = () => verAviso(false);
 $('veraviso').onclick = () => { verAviso(true); $('aviso').scrollIntoView({block:'center'}); };
 try { if (localStorage.getItem(CLAVE + '-aviso')) verAviso(false); } catch {}
 $('creditos').onclick = () => {
   const L = todo().filter(r => r.fuente);
-  $('cl').replaceChildren(...(L.length ? L.map(r => crea('li', {}, crea('b', {textContent:r.titulo}), ': ', r.url ? crea('a', {href:r.url, target:'_blank', rel:'noopener', textContent:r.fuente}) : r.fuente)) : [crea('li', {textContent:'Todavía no has añadido nada.'})]));
+  $('cl').replaceChildren(...(L.length ? L.map(r => crea('li', {}, crea('b', {textContent:r.titulo}), ': ', r.url && r.fuente !== 'Imagen propia' ? crea('a', {href:r.url, target:'_blank', rel:'noopener', textContent:r.fuente}) : r.fuente)) : [crea('li', {textContent:'Todavía no has añadido nada.'})]));
   $('cred').showModal();
 };
 $('alTop').href = CONFIG.top; $('pie').textContent = CONFIG.pie; if (CONFIG.logo) { $('logo').src = CONFIG.logo; $('logo').hidden = false; }
